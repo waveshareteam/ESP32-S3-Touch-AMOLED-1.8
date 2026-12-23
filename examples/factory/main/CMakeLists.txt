@@ -1,6 +1,6 @@
 idf_component_register(
-    SRCS "../../main/main.cpp"
-    INCLUDE_DIRS "../../main"
+    SRCS "main.cpp"
+    INCLUDE_DIRS "."
     REQUIRES
         brookesia_app_calculator
         bsp_extra
@@ -22,7 +22,7 @@ idf_component_register(
 
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-missing-field-initializers)
 
-set(STORAGE_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../spiffs")
+set(STORAGE_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/../spiffs")
 set(STORAGE_STAGING_DIR "${CMAKE_BINARY_DIR}/storage_spiffs")
 
 idf_build_get_property(build_components BUILD_COMPONENTS)
