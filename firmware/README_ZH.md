@@ -1,5 +1,7 @@
 # 出厂固件
 
+[English](README.md) | [简体中文](README_ZH.md)
+
 硬件版本必须与固件匹配：V1 使用 SH8601 / FT3168，V2 使用 CO5300 / CST820。两个版本不可混烧。
 
 | 文件 | 版本日期 | 适用硬件 | 用途 | 烧录偏移 |
@@ -18,11 +20,20 @@ V2 的 2026-11-18 是本次规范整理的版本日期，原始镜像标记为 2
 
 ## 烧录
 
-ESP32-S3，16MB Flash；使用 esptool v5。将 `COMx` 替换为实际串口，按硬件版本选择一条命令。
+在仓库根目录将 `<PORT>` 替换为开发板串口，仅执行与硬件版本对应的一条命令。
 
-```powershell
-python -m esptool --chip esp32s3 --port COMx write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20260915.bin
-python -m esptool --chip esp32s3 --port COMx write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20261118.bin
+### V1 · [源码](../examples/factory/original/README_ZH.md)
+
+```bash
+python -m esptool --chip esp32s3 --port <PORT> write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20260915.bin
 ```
 
-两个版本均由维护者确认已在对应实物上验证。详细的已验证范围与已知限制见 [固件说明](../docs/FIRMWARE_ZH.md)。
+### V2 · [源码](../examples/factory/README_ZH.md)
+
+```bash
+python -m esptool --chip esp32s3 --port <PORT> write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20261118.bin
+```
+
+## 原镜像验证记录
+
+原 V1 镜像实测覆盖启动、打开应用和扬声器播放。原 V2 镜像启动至含 11 个应用的桌面，完成 Wi-Fi 缓冲区与电源监控初始化，挂载的 SPIFFS 已用 5,679,377 字节。这些记录只适用于留存镜像，未覆盖 SD 卡媒体、联网、SNTP 和语音操作。

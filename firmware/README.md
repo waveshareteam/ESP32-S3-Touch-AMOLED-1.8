@@ -1,5 +1,7 @@
 # Factory firmware
 
+[English](README.md) | [简体中文](README_ZH.md)
+
 Match the hardware revision: V1 uses SH8601 / FT3168; V2 uses CO5300 / CST820. Do not flash an image for the other revision.
 
 | File | Version date | Hardware | Purpose | Flash offset |
@@ -18,11 +20,20 @@ The V2 version date 2026-11-18 records this naming update. Its original image is
 
 ## Flashing
 
-ESP32-S3, 16MB Flash; use esptool v5. Replace `COMx` with the serial port and select the command matching your hardware.
+Run only the command for your revision from the repository root. Replace `<PORT>` with your board’s port.
 
-```powershell
-python -m esptool --chip esp32s3 --port COMx write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20260915.bin
-python -m esptool --chip esp32s3 --port COMx write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20261118.bin
+### V1 · [Source](../examples/factory/original/README.md)
+
+```bash
+python -m esptool --chip esp32s3 --port <PORT> write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20260915.bin
 ```
 
-The maintainer confirmed physical verification on both revisions. See [firmware notes](../docs/FIRMWARE.md) for detailed coverage and known limitations.
+### V2 · [Source](../examples/factory/README.md)
+
+```bash
+python -m esptool --chip esp32s3 --port <PORT> write-flash 0x0 firmware/ESP32-S3-Touch-AMOLED-1.8_FactoryOnly_20261118.bin
+```
+
+## Original image checks
+
+The recorded V1 checks covered startup, opening apps and speaker playback. V2 reached the 11-app launcher, initialized Wi-Fi buffers and the power monitor, and mounted SPIFFS with 5,679,377 bytes in use. These checks apply to the archived images only. SD media, network association, SNTP and voice operation were outside that coverage.
