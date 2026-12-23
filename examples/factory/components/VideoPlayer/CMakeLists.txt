@@ -9,7 +9,7 @@ idf_component_register(
     REQUIRES
         avi_player
         brookesia_core
-        bsp_extra
+        factory_audio
         esp_new_jpeg
         storage_service
 )

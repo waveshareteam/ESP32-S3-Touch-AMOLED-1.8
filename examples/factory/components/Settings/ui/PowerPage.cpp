@@ -8,7 +8,7 @@
 
 #include "../Settings.hpp"
 #include "SettingsUI.hpp"
-#include "bsp_board_extra.h"
+#include "factory_audio.h"
 #include "esp_heap_caps.h"
 #include "rtc_service.h"
 #include "storage_service.h"
@@ -266,7 +266,7 @@ void PowerPage::refreshValues()
         lv_label_set_text(sd_value, "Not mounted");
     }
 
-    const bool audio_ready = bsp_extra_player_is_initialized();
+    const bool audio_ready = factory_audio_player_is_initialized();
     lv_label_set_text(audio_value, audio_ready ? "Ready" : "Idle");
     lv_label_set_text_fmt(heap_value, "%u KiB",
                           static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_8BIT) / 1024U));

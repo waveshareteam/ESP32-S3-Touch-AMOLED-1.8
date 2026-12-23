@@ -62,7 +62,7 @@ namespace esp_brookesia::apps
         lv_obj_set_style_text_color(title, lv_color_hex(settings_ui::COLOR_PRIMARY_TEXT), LV_PART_MAIN);
         lv_obj_align(title, LV_ALIGN_TOP_LEFT, 0, 0);
 
-        uint32_t value = bsp_extra_codec_volume_get();
+        uint32_t value = factory_audio_codec_volume_get();
         if (value > 95) {
             value = 95;
         }
@@ -99,7 +99,7 @@ namespace esp_brookesia::apps
 
         const uint32_t value = lv_slider_get_value(slider);
         int volume_set = 0;
-        const esp_err_t result = bsp_extra_codec_volume_set(
+        const esp_err_t result = factory_audio_codec_volume_set(
                                      static_cast<int>(value), &volume_set
                                  );
         if (result != ESP_OK) {

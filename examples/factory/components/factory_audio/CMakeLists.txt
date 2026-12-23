@@ -1,6 +1,6 @@
 set(SRCS "")
 list(APPEND SRCS
-    "src/bsp_board_extra.c"
+    "src/factory_audio.c"
 )
 
 set(INCLUDE_DIRS "")
@@ -15,7 +15,7 @@ endforeach()
 idf_component_register(
     SRCS ${SRCS}
     INCLUDE_DIRS ${INCLUDE_DIRS}
-    REQUIRES esp32_s3_touch_amoled_1_8 driver esp_driver_gpio esp_driver_i2c esp_driver_i2s esp_driver_ledc
+    REQUIRES board_io driver esp_driver_gpio esp_driver_i2c esp_driver_i2s esp_driver_ledc
     PRIV_REQUIRES esp_timer fatfs esp_psram esp_mm
 )
 

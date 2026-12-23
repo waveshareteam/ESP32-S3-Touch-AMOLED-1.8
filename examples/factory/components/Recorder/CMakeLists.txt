@@ -3,7 +3,7 @@ idf_component_register(
         "Recorder.cpp"
         "RecorderIcon.cpp"
     INCLUDE_DIRS ${CMAKE_CURRENT_LIST_DIR}
-    REQUIRES brookesia_core bsp_extra storage_service esp_timer
+    REQUIRES brookesia_core factory_audio storage_service esp_timer
 )
 
 set_source_files_properties(

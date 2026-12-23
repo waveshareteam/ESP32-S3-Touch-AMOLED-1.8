@@ -4,8 +4,8 @@
 
 #include "systems/phone/esp_brookesia_phone_app.hpp"
 #include "esp_dsp.h"
-#include "bsp/esp-bsp.h"
-#include "bsp_board_extra.h"
+#include "factory_board.h"
+#include "factory_audio.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -49,8 +49,8 @@ namespace esp_brookesia::apps
         static constexpr uint16_t STRIPE_COUNT = 48;
         // Leave a narrow bezel margin while using the square panel's full
         // horizontal range for both microphone spectra.
-        static constexpr uint16_t CANVAS_WIDTH = BSP_LCD_H_RES - 32;
-        static constexpr uint16_t CANVAS_HEIGHT = (BSP_LCD_V_RES >= 720) ? 360 : (BSP_LCD_V_RES / 2);
+        static constexpr uint16_t CANVAS_WIDTH = FACTORY_LCD_H_RES - 32;
+        static constexpr uint16_t CANVAS_HEIGHT = (FACTORY_LCD_V_RES >= 720) ? 360 : (FACTORY_LCD_V_RES / 2);
 
         lv_obj_t *_canvas;
         lv_obj_t *_mic_label;

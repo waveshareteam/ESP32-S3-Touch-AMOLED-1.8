@@ -21,7 +21,7 @@
 #include "esp_log.h"
 #include "esp_system.h"
 #include "esp_timer.h"
-#include "bsp/esp-bsp.h"
+#include "factory_board.h"
 #include "system_status.hpp"
 
 #ifdef ESP_UTILS_LOG_TAG
@@ -462,9 +462,9 @@ void StoragePage::workerTask(void *argument)
         result->chat_history_enabled = chat_history_is_enabled();
         result->info_result = storage_service_get_info(&result->info);
         lv_result_t async_result = LV_RESULT_INVALID;
-        if (bsp_display_lock(0)) {
+        if (lvgl_port_lock(0)) {
             async_result = lv_async_call(workerResultAsyncCallback, result);
-            bsp_display_unlock();
+            lvgl_port_unlock();
         }
         if (async_result != LV_RESULT_OK) {
             free(result);

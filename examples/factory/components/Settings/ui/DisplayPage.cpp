@@ -105,7 +105,7 @@ namespace esp_brookesia::apps
         if (instance->label != nullptr) {
             lv_label_set_text_fmt(instance->label, "%ld%%", static_cast<long>(value));
         }
-        bsp_display_brightness_set(value);
+        factory_brightness(value);
     }
 
     bool DisplayPage::back()

@@ -19,7 +19,7 @@
 #include <utility>
 #include <vector>
 
-#include "bsp_board_extra.h"
+#include "factory_audio.h"
 #include "decoder/impl/esp_opus_dec.h"
 #include "encoder/impl/esp_opus_enc.h"
 #include "esp_heap_caps.h"
@@ -1652,18 +1652,18 @@ bool XiaozhiApp::ensureAudioReady()
         return false;
     }
 
-    esp_err_t ret = bsp_extra_audio_session_acquire(BSP_EXTRA_AUDIO_OWNER_XIAOZHI);
+    esp_err_t ret = factory_audio_session_acquire(FACTORY_AUDIO_OWNER_XIAOZHI);
     if (ret != ESP_OK) {
         ESP_UTILS_LOGW(
             "Xiaozhi audio is busy (%s)",
-            bsp_extra_audio_owner_name(bsp_extra_audio_session_get_owner())
+            factory_audio_owner_name(factory_audio_session_get_owner())
         );
         setError(ret, "Acquire audio session");
         return false;
     }
     _audio_session_acquired.store(true);
 
-    ret = bsp_extra_codec_init();
+    ret = factory_audio_codec_init();
     if (ret != ESP_OK) {
         setError(ret, "Initialize audio codec");
         shutdownAudio();
@@ -1671,7 +1671,7 @@ bool XiaozhiApp::ensureAudioReady()
     }
     _codec_claimed.store(true);
 
-    ret = bsp_extra_codec_set_voice_fs(DEVICE_AUDIO_SAMPLE_RATE, 16);
+    ret = factory_audio_codec_set_voice_fs(DEVICE_AUDIO_SAMPLE_RATE, 16);
     if (ret != ESP_OK) {
         setError(ret, "Configure audio codec");
         shutdownAudio();
@@ -1969,7 +1969,7 @@ bool XiaozhiApp::shutdownAudio()
 bool XiaozhiApp::releaseAudioSession()
 {
     if (_codec_claimed.load()) {
-        const esp_err_t stop_result = bsp_extra_codec_dev_stop();
+        const esp_err_t stop_result = factory_audio_codec_dev_stop();
         if (stop_result != ESP_OK) {
             ESP_UTILS_LOGE("Xiaozhi codec shutdown failed: %s", esp_err_to_name(stop_result));
             return false;
@@ -1978,7 +1978,7 @@ bool XiaozhiApp::releaseAudioSession()
     }
     if (_audio_session_acquired.load()) {
         const esp_err_t release_result =
-            bsp_extra_audio_session_release(BSP_EXTRA_AUDIO_OWNER_XIAOZHI);
+            factory_audio_session_release(FACTORY_AUDIO_OWNER_XIAOZHI);
         if (release_result != ESP_OK) {
             ESP_UTILS_LOGE("Xiaozhi audio-session release failed: %s",
                            esp_err_to_name(release_result));
@@ -2724,7 +2724,7 @@ void XiaozhiApp::inputAudio()
             continue;
         }
         size_t bytes_read = 0;
-        esp_err_t ret = bsp_extra_i2s_read(
+        esp_err_t ret = factory_audio_i2s_read(
             device_pcm, input_bytes, &bytes_read, 100
         );
         if (ret == ESP_OK && bytes_read > 0 && _audio_processor) {
@@ -3076,7 +3076,7 @@ void XiaozhiApp::playAudio()
                 packet.turn_generation == _turn_generation.load()) {
             size_t written = 0;
             size_t write_size = playback_samples * sizeof(int16_t);
-            esp_err_t write_ret = bsp_extra_i2s_write(
+            esp_err_t write_ret = factory_audio_i2s_write(
                 playback_pcm, write_size, &written, 200
             );
             if (write_ret == ESP_OK && written == write_size) {

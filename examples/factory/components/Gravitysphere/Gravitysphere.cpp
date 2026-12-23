@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <memory>
 
-#include "bsp/esp-bsp.h"
+#include "factory_board.h"
 #include "driver/i2c_master.h"
 #include "esp_brookesia.hpp"
 #include "esp_err.h"
@@ -76,7 +76,7 @@ bool Gravitysphere::initImu()
         return false;
     }
 
-    const i2c_master_bus_handle_t bus = bsp_i2c_get_handle();
+    const i2c_master_bus_handle_t bus = factory_i2c_bus();
     ESP_UTILS_CHECK_NULL_RETURN(bus, false, "Get board I2C bus failed");
 
     // The module address depends on the board revision/strap.  Probe before

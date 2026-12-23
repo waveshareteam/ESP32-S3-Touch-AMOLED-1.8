@@ -7,8 +7,8 @@
 
 #include "systems/phone/esp_brookesia_phone_app.hpp"
 #include "lvgl.h"
-#include "bsp/esp-bsp.h"
-#include "bsp_board_extra.h"
+#include "factory_board.h"
+#include "factory_audio.h"
 #include "./ui/AboutPage.hpp"
 #include "./ui/DisplayPage.hpp"
 #include "./ui/PowerPage.hpp"

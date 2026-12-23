@@ -4,8 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/time.h>
+#include <time.h>
 
-#include "bsp/esp-bsp.h"
+#include "factory_board.h"
 #include "esp_log.h"
 #include "pcf85063a.h"
 
@@ -213,7 +214,7 @@ esp_err_t rtc_service_init(void)
             memset(&s_rtc, 0, sizeof(s_rtc));
         }
 
-        i2c_master_bus_handle_t i2c_bus = bsp_i2c_get_handle();
+        i2c_master_bus_handle_t i2c_bus = factory_i2c_bus();
         if (i2c_bus == NULL) {
             s_status.last_error = ESP_ERR_INVALID_STATE;
             return s_status.last_error;

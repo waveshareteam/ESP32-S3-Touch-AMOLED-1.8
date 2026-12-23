@@ -14,8 +14,8 @@
 #include <strings.h>
 #include <sys/stat.h>
 
-#include "bsp/display.h"
-#include "bsp_board_extra.h"
+#include "factory_board.h"
+#include "factory_audio.h"
 #include "esp_check.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -582,8 +582,8 @@ void VideoPlayer::deinitJpeg()
 
 esp_err_t VideoPlayer::ensureFrameBuffers(uint16_t width, uint16_t height, size_t bytes)
 {
-    if (width == 0 || height == 0 || width > BSP_LCD_H_RES || height > BSP_LCD_V_RES ||
-            bytes == 0 || bytes > BSP_LCD_H_RES * BSP_LCD_V_RES * sizeof(uint16_t)) {
+    if (width == 0 || height == 0 || width > FACTORY_LCD_H_RES || height > FACTORY_LCD_V_RES ||
+            bytes == 0 || bytes > FACTORY_LCD_H_RES * FACTORY_LCD_V_RES * sizeof(uint16_t)) {
         return ESP_ERR_INVALID_SIZE;
     }
     if (_frame_buffers[0]) {
@@ -690,7 +690,7 @@ esp_err_t VideoPlayer::processAudioDisableRequest(TickType_t callback_timeout, b
     }
 
     if (_audio_claimed.load()) {
-        const esp_err_t stop_result = bsp_extra_codec_dev_stop();
+        const esp_err_t stop_result = factory_audio_codec_dev_stop();
         if (stop_result != ESP_OK) {
             _audio_disable_requested.store(true);
             _last_error.store(stop_result);
@@ -705,7 +705,7 @@ esp_err_t VideoPlayer::processAudioDisableRequest(TickType_t callback_timeout, b
 
     if (_audio_session_acquired.load()) {
         const esp_err_t release_result =
-            bsp_extra_audio_session_release(BSP_EXTRA_AUDIO_OWNER_VIDEO);
+            factory_audio_session_release(FACTORY_AUDIO_OWNER_VIDEO);
         if (release_result != ESP_OK) {
             _audio_disable_requested.store(true);
             _last_error.store(release_result);
@@ -805,7 +805,7 @@ void VideoPlayer::audioCallback(frame_data_t *data, void *arg)
         return;
     }
     size_t written = 0;
-    esp_err_t ret = bsp_extra_i2s_write(data->data, data->data_bytes, &written, 1000);
+    esp_err_t ret = factory_audio_i2s_write(data->data, data->data_bytes, &written, 1000);
     if (ret != ESP_OK || written != data->data_bytes) {
         if (!self->_audio_disable_requested.exchange(true)) {
             ESP_UTILS_LOGW(
@@ -838,7 +838,7 @@ void VideoPlayer::audioClockCallback(uint32_t rate, uint32_t bits, uint32_t chan
         return;
     }
     const i2s_slot_mode_t mode = channels <= 1 ? I2S_SLOT_MODE_MONO : I2S_SLOT_MODE_STEREO;
-    esp_err_t ret = bsp_extra_codec_set_fs(
+    esp_err_t ret = factory_audio_codec_set_fs(
         rate,
         bits,
         mode
@@ -880,10 +880,10 @@ void VideoPlayer::workerTask(void *arg)
 
     if (result == ESP_OK) {
         const esp_err_t owner_result =
-            bsp_extra_audio_session_acquire(BSP_EXTRA_AUDIO_OWNER_VIDEO);
+            factory_audio_session_acquire(FACTORY_AUDIO_OWNER_VIDEO);
         if (owner_result == ESP_OK) {
             self->_audio_session_acquired.store(true);
-            const esp_err_t codec_result = bsp_extra_codec_init();
+            const esp_err_t codec_result = factory_audio_codec_init();
             const bool codec_ready = codec_result == ESP_OK;
             self->_audio_ready.store(codec_ready);
             self->_audio_claimed.store(codec_ready);
@@ -898,7 +898,7 @@ void VideoPlayer::workerTask(void *arg)
         } else {
             ESP_UTILS_LOGW(
                 "Audio is owned by %s; playing AVI without sound",
-                bsp_extra_audio_owner_name(bsp_extra_audio_session_get_owner())
+                factory_audio_owner_name(factory_audio_session_get_owner())
             );
         }
         avi_player_config_t config = {

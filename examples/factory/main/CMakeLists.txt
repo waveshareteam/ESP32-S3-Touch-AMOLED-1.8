@@ -3,7 +3,7 @@ idf_component_register(
     INCLUDE_DIRS "."
     REQUIRES
         brookesia_app_calculator
-        bsp_extra
+        factory_audio
         Clock
         draw
         Gallery

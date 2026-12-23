@@ -14,13 +14,13 @@ extern "C" {
  *      INCLUDES
  *********************/
 #include "lvgl.h"
-#include "bsp_board_extra.h"
+#include "factory_audio.h"
 
 #define APP_DEMO_MUSIC_ENABLE       1
 #define APP_DEMO_MUSIC_LARGE        0
 #define APP_DEMO_MUSIC_ROUND        0
-#define APP_DEMO_MUSIC_SQUARE       (BSP_LCD_H_RES == BSP_LCD_V_RES)
-#define APP_DEMO_MUSIC_LANDSCAPE    (BSP_LCD_H_RES > BSP_LCD_V_RES)
+#define APP_DEMO_MUSIC_SQUARE       (FACTORY_LCD_H_RES == FACTORY_LCD_V_RES)
+#define APP_DEMO_MUSIC_LANDSCAPE    (FACTORY_LCD_H_RES > FACTORY_LCD_V_RES)
 
 #if APP_DEMO_MUSIC_ENABLE
 
@@ -39,7 +39,7 @@ extern "C" {
  * deliberately composed for that panel,
  * rather than obtained by scaling the rectangular demo. */
 #define APP_DEMO_MUSIC_ROUND_SAFE_MARGIN    70
-#define APP_DEMO_MUSIC_ROUND_SAFE_SIZE      (BSP_LCD_H_RES - (2 * APP_DEMO_MUSIC_ROUND_SAFE_MARGIN))
+#define APP_DEMO_MUSIC_ROUND_SAFE_SIZE      (FACTORY_LCD_H_RES - (2 * APP_DEMO_MUSIC_ROUND_SAFE_MARGIN))
 #define APP_DEMO_MUSIC_ROUND_DETAIL_TOP     70
 #define APP_DEMO_MUSIC_ROUND_DETAIL_BOTTOM  70
 #define APP_DEMO_MUSIC_ROUND_PROGRESS_WIDTH 220

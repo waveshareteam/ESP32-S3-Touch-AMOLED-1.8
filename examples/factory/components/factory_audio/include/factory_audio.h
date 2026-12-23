@@ -14,7 +14,7 @@
 #include "driver/i2s_std.h"
 #include "audio_player.h"
 #include "file_iterator.h"
-#include "bsp/esp-bsp.h"
+#include "factory_board.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -28,9 +28,8 @@ extern "C" {
 #define CODEC_VOICE_INPUT_CHANNELS          (1)
 #define CODEC_DEFAULT_VOLUME                (80)
 
-#define BSP_LCD_BACKLIGHT_BRIGHTNESS_MAX    (95)
-#define BSP_LCD_BACKLIGHT_BRIGHTNESS_MIN    (0)
-#define LCD_LEDC_CH                         (CONFIG_BSP_DISPLAY_BRIGHTNESS_LEDC_CH)
+#define FACTORY_LCD_BACKLIGHT_BRIGHTNESS_MAX    (95)
+#define FACTORY_LCD_BACKLIGHT_BRIGHTNESS_MIN    (0)
 
 /**
  * @brief Exclusive users of the board's shared ES8311 codec.
@@ -40,14 +39,14 @@ extern "C" {
  * successful acquire must have exactly one matching release.
  */
 typedef enum {
-    BSP_EXTRA_AUDIO_OWNER_NONE = 0,
-    BSP_EXTRA_AUDIO_OWNER_MUSIC,
-    BSP_EXTRA_AUDIO_OWNER_VIDEO,
-    BSP_EXTRA_AUDIO_OWNER_RECORDER,
-    BSP_EXTRA_AUDIO_OWNER_SPEC_ANALYZER,
-    BSP_EXTRA_AUDIO_OWNER_XIAOZHI,
-    BSP_EXTRA_AUDIO_OWNER_MAX,
-} bsp_extra_audio_owner_t;
+    FACTORY_AUDIO_OWNER_NONE = 0,
+    FACTORY_AUDIO_OWNER_MUSIC,
+    FACTORY_AUDIO_OWNER_VIDEO,
+    FACTORY_AUDIO_OWNER_RECORDER,
+    FACTORY_AUDIO_OWNER_SPEC_ANALYZER,
+    FACTORY_AUDIO_OWNER_XIAOZHI,
+    FACTORY_AUDIO_OWNER_MAX,
+} factory_audio_owner_t;
 
 /**
  * @brief Try to acquire the board audio session without blocking.
@@ -55,7 +54,7 @@ typedef enum {
  * @return ESP_OK on success, ESP_ERR_INVALID_ARG for NONE/out-of-range owners,
  *         or ESP_ERR_INVALID_STATE when a session is already owned.
  */
-esp_err_t bsp_extra_audio_session_acquire(bsp_extra_audio_owner_t owner);
+esp_err_t factory_audio_session_acquire(factory_audio_owner_t owner);
 
 /**
  * @brief Release a previously acquired board audio session.
@@ -65,19 +64,19 @@ esp_err_t bsp_extra_audio_session_acquire(bsp_extra_audio_owner_t owner);
  * @return ESP_OK on success, ESP_ERR_INVALID_ARG for NONE/out-of-range owners,
  *         or ESP_ERR_INVALID_STATE when owner does not own the session.
  */
-esp_err_t bsp_extra_audio_session_release(bsp_extra_audio_owner_t owner);
+esp_err_t factory_audio_session_release(factory_audio_owner_t owner);
 
 /**
  * @brief Return the current audio owner using a cross-core-safe snapshot.
  */
-bsp_extra_audio_owner_t bsp_extra_audio_session_get_owner(void);
+factory_audio_owner_t factory_audio_session_get_owner(void);
 
 /**
  * @brief Return a stable diagnostic name for an owner value.
  *
  * Invalid values return "Invalid".
  */
-const char *bsp_extra_audio_owner_name(bsp_extra_audio_owner_t owner);
+const char *factory_audio_owner_name(factory_audio_owner_t owner);
 
 /**************************************************************************************************
  * BSP Extra interface
@@ -92,7 +91,7 @@ const char *bsp_extra_audio_owner_name(bsp_extra_audio_owner_t owner);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_mute_set(bool enable);
+esp_err_t factory_audio_codec_mute_set(bool enable);
 
 /**
  * @brief Player set volume.
@@ -104,7 +103,7 @@ esp_err_t bsp_extra_codec_mute_set(bool enable);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_volume_set(int volume, int *volume_set);
+esp_err_t factory_audio_codec_volume_set(int volume, int *volume_set);
 
 /**
  * @brief Player get volume.
@@ -112,7 +111,7 @@ esp_err_t bsp_extra_codec_volume_set(int volume, int *volume_set);
  * @return
  *   - volume: volume get
  */
-int bsp_extra_codec_volume_get(void);
+int factory_audio_codec_volume_get(void);
 
 /**
  * @brief Stop I2S function.
@@ -121,7 +120,7 @@ int bsp_extra_codec_volume_get(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_dev_stop(void);
+esp_err_t factory_audio_codec_dev_stop(void);
 
 /**
  * @brief Resume I2S function.
@@ -130,7 +129,7 @@ esp_err_t bsp_extra_codec_dev_stop(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_dev_resume(void);
+esp_err_t factory_audio_codec_dev_resume(void);
 
 /**
  * @brief Set I2S format to codec.
@@ -143,17 +142,17 @@ esp_err_t bsp_extra_codec_dev_resume(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_set_fs(uint32_t rate, uint32_t bits_cfg, i2s_slot_mode_t ch);
+esp_err_t factory_audio_codec_set_fs(uint32_t rate, uint32_t bits_cfg, i2s_slot_mode_t ch);
 
 /**
  * @brief Configure ES8311 standard-I2S playback and its single microphone ADC.
  */
-esp_err_t bsp_extra_codec_set_voice_fs(uint32_t rate, uint32_t bits_cfg);
+esp_err_t factory_audio_codec_set_voice_fs(uint32_t rate, uint32_t bits_cfg);
 
 /**
  * @brief Return whether the active-high ES8311 PA GPIO is currently asserted.
  */
-bool bsp_extra_codec_pa_is_enabled(void);
+bool factory_audio_codec_pa_is_enabled(void);
 
 /**
  * @brief Read data from recoder.
@@ -169,7 +168,7 @@ bool bsp_extra_codec_pa_is_enabled(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_i2s_read(void *audio_buffer, size_t len, size_t *bytes_read, uint32_t timeout_ms);
+esp_err_t factory_audio_i2s_read(void *audio_buffer, size_t len, size_t *bytes_read, uint32_t timeout_ms);
 
 /**
  * @brief Write data to player.
@@ -185,7 +184,7 @@ esp_err_t bsp_extra_i2s_read(void *audio_buffer, size_t len, size_t *bytes_read,
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms);
+esp_err_t factory_audio_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms);
 
 
 /**
@@ -195,17 +194,17 @@ esp_err_t bsp_extra_i2s_write(void *audio_buffer, size_t len, size_t *bytes_writ
  *      - ESP_OK: Success
  *      - Others: Fail
  */
-esp_err_t bsp_extra_codec_init(void);
+esp_err_t factory_audio_codec_init(void);
 
 /**
  * @brief Initialize the MP3/WAV player task using the board codec.
  */
-esp_err_t bsp_extra_player_init(void);
+esp_err_t factory_audio_player_init(void);
 
 /**
  * @brief Stop and delete the audio player task.
  */
-esp_err_t bsp_extra_player_del(void);
+esp_err_t factory_audio_player_del(void);
 
 /**
  * @brief Return whether the audio player task still owns playback resources.
@@ -213,7 +212,7 @@ esp_err_t bsp_extra_player_del(void);
  * This lets storage-backed callers retain their mount lease if player
  * shutdown fails before the active FILE has been released.
  */
-bool bsp_extra_player_is_initialized(void);
+bool factory_audio_player_is_initialized(void);
 
 /**
  * @brief Scan a directory and create an iterator containing MP3/WAV files.
@@ -222,37 +221,37 @@ bool bsp_extra_player_is_initialized(void);
  * directory first, filters unsupported entries, and safely supports an empty
  * directory.
  */
-esp_err_t bsp_extra_file_instance_init(const char *path, file_iterator_instance_t **ret_instance);
+esp_err_t factory_audio_file_instance_init(const char *path, file_iterator_instance_t **ret_instance);
 
 /**
- * @brief Free an iterator created by bsp_extra_file_instance_init().
+ * @brief Free an iterator created by factory_audio_file_instance_init().
  */
-void bsp_extra_file_instance_deinit(file_iterator_instance_t **instance);
+void factory_audio_file_instance_deinit(file_iterator_instance_t **instance);
 
 /**
  * @brief Play the audio file at the requested iterator index.
  */
-esp_err_t bsp_extra_player_play_index(file_iterator_instance_t *instance, int index);
+esp_err_t factory_audio_player_play_index(file_iterator_instance_t *instance, int index);
 
 /**
  * @brief Play an MP3/WAV file by absolute VFS path.
  */
-esp_err_t bsp_extra_player_play_file(const char *file_path);
+esp_err_t factory_audio_player_play_file(const char *file_path);
 
 /**
  * @brief Register an application callback for audio-player events.
  */
-void bsp_extra_player_register_callback(audio_player_cb_t cb, void *user_data);
+void factory_audio_player_register_callback(audio_player_cb_t cb, void *user_data);
 
 /**
  * @brief Return true when file_path is the active or paused track.
  */
-bool bsp_extra_player_is_playing_by_path(const char *file_path);
+bool factory_audio_player_is_playing_by_path(const char *file_path);
 
 /**
  * @brief Return true when the iterator index is the active or paused track.
  */
-bool bsp_extra_player_is_playing_by_index(file_iterator_instance_t *instance, int index);
+bool factory_audio_player_is_playing_by_index(file_iterator_instance_t *instance, int index);
 
 #ifdef __cplusplus
 }

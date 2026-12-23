@@ -8,7 +8,7 @@
 
 #include <string.h>
 
-#include "bsp/esp-bsp.h"
+#include "factory_board.h"
 #include "esp_log.h"
 #include "esp_vfs_fat.h"
 #include "freertos/FreeRTOS.h"
@@ -54,23 +54,23 @@ static void clear_card_details(storage_service_info_t *info)
 static esp_err_t populate_card_details_locked(storage_service_info_t *info)
 {
     clear_card_details(info);
-    if (!s_volume_mounted || bsp_sdcard == NULL) {
+    if (!s_volume_mounted || factory_sdcard == NULL) {
         return ESP_ERR_INVALID_STATE;
     }
 
-    strlcpy(info->card_name, bsp_sdcard->cid.name, sizeof(info->card_name));
+    strlcpy(info->card_name, factory_sdcard->cid.name, sizeof(info->card_name));
     info->capacity_bytes =
-        (uint64_t)bsp_sdcard->csd.capacity * (uint64_t)bsp_sdcard->csd.sector_size;
-    if (bsp_sdcard->host.get_bus_width != NULL) {
-        const size_t width = bsp_sdcard->host.get_bus_width(bsp_sdcard->host.slot);
+        (uint64_t)factory_sdcard->csd.capacity * (uint64_t)factory_sdcard->csd.sector_size;
+    if (factory_sdcard->host.get_bus_width != NULL) {
+        const size_t width = factory_sdcard->host.get_bus_width(factory_sdcard->host.slot);
         info->bus_width = width <= UINT32_MAX ? (uint32_t)width : 0;
     }
     if (info->bus_width == 0) {
-        info->bus_width = 1U << bsp_sdcard->log_bus_width;
+        info->bus_width = 1U << factory_sdcard->log_bus_width;
     }
-    info->frequency_khz = bsp_sdcard->real_freq_khz > 0
-                              ? (uint32_t)bsp_sdcard->real_freq_khz
-                              : bsp_sdcard->max_freq_khz;
+    info->frequency_khz = factory_sdcard->real_freq_khz > 0
+                              ? (uint32_t)factory_sdcard->real_freq_khz
+                              : factory_sdcard->max_freq_khz;
 
     uint64_t filesystem_total = 0;
     uint64_t filesystem_free = 0;
@@ -85,11 +85,11 @@ static esp_err_t populate_card_details_locked(storage_service_info_t *info)
 
 static esp_err_t probe_card_locked(void)
 {
-    if (!s_volume_mounted || bsp_sdcard == NULL) {
+    if (!s_volume_mounted || factory_sdcard == NULL) {
         return ESP_ERR_INVALID_STATE;
     }
 
-    esp_err_t result = sdmmc_get_status(bsp_sdcard);
+    esp_err_t result = sdmmc_get_status(factory_sdcard);
     if (result != ESP_OK) {
         return result;
     }
@@ -110,9 +110,9 @@ static esp_err_t unmount_locked(void)
     }
 
     s_state = STORAGE_SERVICE_STATE_EJECTING;
-    sdmmc_card_t *const card = bsp_sdcard;
+    sdmmc_card_t *const card = factory_sdcard;
     if (card == NULL) {
-        /* The BSP exposes the card handle but does not clear it on unmount.
+        /* The board exposes the card handle but does not clear it on unmount.
          * Treat an already-cleared handle as an already-ejected volume so a
          * repeated safe-eject cannot call FatFS with a stale card pointer. */
         s_volume_mounted = false;
@@ -122,13 +122,11 @@ static esp_err_t unmount_locked(void)
         return ESP_OK;
     }
 
-    /* Both supported 1.8 BSP profiles export bsp_sdcard_mount().  Their
-     * public card handle is the required argument to the ESP-IDF v5.5.5
-     * unmount API. */
+    /* The mount service owns the card handle until unmount. */
     const esp_err_t result =
-        esp_vfs_fat_sdcard_unmount(BSP_SD_MOUNT_POINT, card);
+        esp_vfs_fat_sdcard_unmount(FACTORY_SD_MOUNT_POINT, card);
     if (result == ESP_OK) {
-        bsp_sdcard = NULL;
+        factory_sdcard = NULL;
         s_volume_mounted = false;
         s_state = STORAGE_SERVICE_STATE_UNMOUNTED;
         s_last_error = ESP_OK;
@@ -140,7 +138,7 @@ static esp_err_t unmount_locked(void)
         /* Once IDF accepts the card, it releases the host and card before it
          * returns a possible VFS-unregister error.  Do not retry unmount with
          * that freed handle; force the next operation to perform a mount. */
-        bsp_sdcard = NULL;
+        factory_sdcard = NULL;
         s_volume_mounted = false;
         s_state = STORAGE_SERVICE_STATE_UNMOUNTED;
         s_last_error = result;
@@ -196,7 +194,7 @@ static esp_err_t mount_locked(bool probe_existing)
     }
 
     s_state = STORAGE_SERVICE_STATE_MOUNTING;
-    const esp_err_t result = bsp_sdcard_mount();
+    const esp_err_t result = factory_sdcard_mount();
     if (result != ESP_OK) {
         s_volume_mounted = false;
         s_state = STORAGE_SERVICE_STATE_ERROR;

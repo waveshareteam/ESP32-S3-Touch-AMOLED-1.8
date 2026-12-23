@@ -15,7 +15,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "bsp_board_extra.h"
+#include "factory_audio.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
@@ -336,7 +336,7 @@ bool Recorder::stopRecording(TickType_t timeout)
 bool Recorder::releaseAudioSession()
 {
     if (_codec_claimed.load()) {
-        const esp_err_t stop_result = bsp_extra_codec_dev_stop();
+        const esp_err_t stop_result = factory_audio_codec_dev_stop();
         if (stop_result != ESP_OK) {
             _last_error.store(stop_result);
             ESP_UTILS_LOGE(
@@ -349,7 +349,7 @@ bool Recorder::releaseAudioSession()
     }
     if (_audio_session_acquired.load()) {
         const esp_err_t release_result =
-            bsp_extra_audio_session_release(BSP_EXTRA_AUDIO_OWNER_RECORDER);
+            factory_audio_session_release(FACTORY_AUDIO_OWNER_RECORDER);
         if (release_result != ESP_OK) {
             _last_error.store(release_result);
             return false;
@@ -497,19 +497,19 @@ void Recorder::recordTask(void *arg)
         result = ESP_FAIL;
     }
     if (result == ESP_OK) {
-        result = bsp_extra_audio_session_acquire(BSP_EXTRA_AUDIO_OWNER_RECORDER);
+        result = factory_audio_session_acquire(FACTORY_AUDIO_OWNER_RECORDER);
         if (result == ESP_OK) {
             self->_audio_session_acquired.store(true);
         }
     }
     if (result == ESP_OK) {
-        result = bsp_extra_codec_init();
+        result = factory_audio_codec_init();
         if (result == ESP_OK) {
             self->_codec_claimed.store(true);
         }
     }
     if (result == ESP_OK) {
-        result = bsp_extra_codec_set_voice_fs(RECORD_SAMPLE_RATE, RECORD_BITS);
+        result = factory_audio_codec_set_voice_fs(RECORD_SAMPLE_RATE, RECORD_BITS);
     }
 
     int16_t *raw = nullptr;
@@ -527,7 +527,7 @@ void Recorder::recordTask(void *arg)
         int64_t next_checkpoint_us = esp_timer_get_time() + WAV_CHECKPOINT_INTERVAL_US;
         while (!self->_stop_requested.load()) {
             size_t bytes_read = 0;
-            result = bsp_extra_i2s_read(
+            result = factory_audio_i2s_read(
                 raw,
                 READ_SAMPLES * sizeof(int16_t),
                 &bytes_read,

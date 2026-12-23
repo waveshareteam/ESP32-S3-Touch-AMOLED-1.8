@@ -9,7 +9,7 @@
 #include <ctime>
 #include <new>
 
-#include "bsp/esp-bsp.h"
+#include "factory_board.h"
 #include "esp_brookesia.hpp"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -25,7 +25,7 @@
 #include "SpecAnalyzer.hpp"
 #include "VideoPlayer.hpp"
 #include "XiaozhiApp.hpp"
-#include "bsp_board_extra.h"
+#include "factory_audio.h"
 #include "chat_history.h"
 #include "esp_brookesia_app_calculator.hpp"
 #include "rtc_service.h"
@@ -166,35 +166,23 @@ extern "C" void app_main(void)
 {
     ESP_UTILS_LOGI("Starting ESP32-S3-Touch-AMOLED-1.8 Brookesia firmware");
 
-    // Start through the explicit configuration entry point so the LVGL worker
-    // task is created with the enlarged stack above.
-    //
-    // This BSP honors only lvgl_port_cfg here: bsp_display_lcd_init() builds its
-    // own lvgl_port_display_cfg_t from the BSP Kconfig, so buffer_size,
-    // double_buffer and flags are deliberately left out instead of pretending to
-    // configure them.  The draw buffer geometry therefore comes from
-    // CONFIG_BSP_DISPLAY_LVGL_BUF_HEIGHT (see sdkconfig.defaults), which must
-    // stay small enough that the internal DMA bounce buffer esp_lcd needs for a
-    // PSRAM draw buffer always fits (see the note in sdkconfig.defaults).
-    bsp_display_cfg_t display_config = {
-        .lvgl_port_cfg = LVGL_PORT_INIT_CONFIG(),
-    };
-    lv_display_t *display = bsp_display_start_with_config(&display_config);
+    const lvgl_port_cfg_t display_config = LVGL_PORT_INIT_CONFIG();
+    lv_display_t *display = factory_display_start(&display_config);
     ESP_UTILS_CHECK_NULL_EXIT(display, "Start display failed");
     ESP_UTILS_CHECK_ERROR_EXIT(
-        bsp_display_brightness_set(70), "Set initial display brightness failed"
+        factory_brightness(70), "Set initial display brightness failed"
     );
 
     LvLock::registerCallbacks([](int timeout_ms) {
         // The BSP uses zero as an indefinite wait. Brookesia's negative
         // default therefore maps directly to that board-level contract.
-        return bsp_display_lock(timeout_ms < 0 ? 0U : static_cast<uint32_t>(timeout_ms));
+        return lvgl_port_lock(timeout_ms < 0 ? 0U : static_cast<uint32_t>(timeout_ms));
     }, []() {
-        bsp_display_unlock();
+        lvgl_port_unlock();
         return true;
     });
 
-    if (!bsp_display_lock(1000)) {
+    if (!lvgl_port_lock(1000)) {
         ESP_UTILS_LOGE("Lock display for boot splash failed");
         return;
     }
@@ -202,7 +190,7 @@ extern "C" void app_main(void)
     if (boot_splash != nullptr) {
         lv_refr_now(display);
     }
-    bsp_display_unlock();
+    lvgl_port_unlock();
 
     ESP_UTILS_CHECK_ERROR_EXIT(init_nvs(), "Initialize NVS failed");
 
@@ -230,12 +218,12 @@ extern "C" void app_main(void)
         ESP_UTILS_LOGW("AIChats history unavailable: %s", esp_err_to_name(chat_history_result));
     }
 
-    const esp_err_t spiffs_result = bsp_spiffs_mount();
+    const esp_err_t spiffs_result = factory_spiffs_mount();
     if (spiffs_result != ESP_OK && spiffs_result != ESP_ERR_INVALID_STATE) {
         ESP_UTILS_LOGW("Internal storage unavailable: %s", esp_err_to_name(spiffs_result));
     }
 
-    const esp_err_t audio_result = bsp_extra_codec_init();
+    const esp_err_t audio_result = factory_audio_codec_init();
     if (audio_result != ESP_OK) {
         ESP_UTILS_LOGW("Audio initialization skipped: %s", esp_err_to_name(audio_result));
     }
