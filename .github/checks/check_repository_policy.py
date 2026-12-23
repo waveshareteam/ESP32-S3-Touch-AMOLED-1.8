@@ -38,7 +38,9 @@ def first_party_markdown(repo: Path, config: dict) -> list[Path]:
 
 def relative_targets(text: str) -> list[str]:
     targets = []
-    for target in LINK_RE.findall(text):
+    links = LINK_RE.findall(text)
+    links.extend(re.findall(r'<(?:a|img)\s+(?:href|src)="([^"]+)"', text, re.I))
+    for target in links:
         target = target.split("#", 1)[0].strip("<>")
         if target and not re.match(r"(?:[a-z]+:|#|/)", target, re.I):
             targets.append(target)
@@ -99,6 +101,7 @@ def check_product(repo: Path) -> list[str]:
         "first_party_roots": [".", ".github", "docs", "firmware", "examples"],
         "exclude_prefixes": [
             "examples/arduino/libraries", "examples/factory/components/brookesia_core",
+            "examples/factory/components/XiaozhiApp/third_party/xiaozhi_esp32",
             "examples/esp-idf/90_axp2101_pmu/components/XPowersLib",
         ],
     }

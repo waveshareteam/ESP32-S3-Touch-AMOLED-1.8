@@ -9,5 +9,18 @@
     "core": "3.3.11",
     "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB"
   },
-  "factory_firmware": { "esp_idf": "v6.1.1" }
+  "factory_firmware": { "esp_idf": "v6.1.1" },
+  "overrides": {
+    "markdown_audit": {
+      "classification_rules": [{
+        "category": "first_party_customer",
+        "patterns": [
+          "examples/factory/components/README.md",
+          "examples/factory/components/README_ZH.md",
+          "examples/factory/components/factory_audio/README.md",
+          "examples/factory/components/factory_audio/README_ZH.md"
+        ]
+      }]
+    }
+  }
 }
