@@ -12,11 +12,6 @@ I2SClass i2s;
 
 #define I2C_NUM 0
 
-#define I2S_MCK_IO 16
-#define I2S_BCK_IO 9
-#define I2S_DI_IO 10
-#define I2S_WS_IO 45
-#define I2S_DO_IO 8
 
 const char *TAG = "esp32p4_i2s_es8311";
 

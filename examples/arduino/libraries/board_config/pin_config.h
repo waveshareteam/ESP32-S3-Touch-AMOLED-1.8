@@ -2,6 +2,8 @@
 
 #define XPOWERS_CHIP_AXP2101
 
+// Shared wiring verified against waveshare/waveshare_boards 0.3.9,
+// esp32_s3_touch_amoled_1_8 (V1). Panel and touch selection stays in each sketch.
 #define LCD_SDIO0 4
 #define LCD_SDIO1 5
 #define LCD_SDIO2 6
@@ -23,11 +25,11 @@
 #define I2S_WS_IO 45
 #define I2S_DO_IO 8
 
-#define MCLKPIN             16
-#define BCLKPIN              9
-#define WSPIN               45
-#define DOPIN               10
-#define DIPIN                8
+#define MCLKPIN I2S_MCK_IO
+#define BCLKPIN I2S_BCK_IO
+#define WSPIN I2S_WS_IO
+#define DOPIN I2S_DI_IO
+#define DIPIN I2S_DO_IO
 #define PA                  46
 
 // SD
