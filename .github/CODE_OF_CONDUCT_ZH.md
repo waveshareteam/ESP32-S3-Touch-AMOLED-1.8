@@ -20,4 +20,4 @@
 
 ## 报告
 
-普通项目问题请使用仓库 issue，并包含 [SUPPORT_ZH.md](SUPPORT_ZH.md) 所列信息。疑似安全漏洞不要创建公开 issue，请遵循 [SECURITY_ZH.md](SECURITY_ZH.md)。维护者可编辑、隐藏或移除评论，并在需要时限制参与，以维护对客户和贡献者有用且安全的项目环境。
+普通项目问题请使用仓库 issue，并包含 [支持指南](https://github.com/waveshareteam/.github/blob/main/SUPPORT.md) 所列信息。疑似安全漏洞不要创建公开 issue，请遵循 [安全策略](https://github.com/waveshareteam/.github/blob/main/SECURITY.md)。维护者可编辑、隐藏或移除评论，并在需要时限制参与，以维护对客户和贡献者有用且安全的项目环境。

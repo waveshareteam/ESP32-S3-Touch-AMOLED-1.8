@@ -20,8 +20,8 @@ This project is intended to be a welcoming, practical space for Waveshare board 
 
 ## Reporting
 
-For ordinary project issues, use the repository issue tracker and include the information requested by [SUPPORT.md](SUPPORT.md).
+For ordinary project issues, use the repository issue tracker and include the information requested by [Waveshare Support](https://github.com/waveshareteam/.github/blob/main/SUPPORT.md).
 
-For suspected security vulnerabilities, do not open a public issue. Follow [SECURITY.md](SECURITY.md).
+For suspected security vulnerabilities, do not open a public issue. Follow [Security](https://github.com/waveshareteam/.github/blob/main/SECURITY.md).
 
 Maintainers may edit, hide, or remove comments and may restrict participation when needed to keep the project useful and safe for customers and contributors.

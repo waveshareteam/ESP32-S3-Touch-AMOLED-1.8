@@ -22,7 +22,7 @@ The `examples/esp-idf/90_axp2101_pmu` diagnostic includes a local XPowersLib por
 
 ## Default Firmware
 
-The ESP-Brookesia Phone source and generated Original/V2 combined images under `firmware/` use the dependencies documented in [firmware/brookesia/README.md](firmware/brookesia/README.md). Review the resolved managed-component licenses before redistributing a binary.
+The ESP-Brookesia Phone [source](../examples/factory/) and the V1/V2 images in `firmware/` use the dependencies documented in [the component guide](../examples/factory/components/README.md). Review the resolved managed-component licenses before redistributing a binary.
 
 ## License Summary
 

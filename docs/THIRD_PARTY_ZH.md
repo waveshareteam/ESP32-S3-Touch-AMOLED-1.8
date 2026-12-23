@@ -20,7 +20,7 @@ Arduino 示例树包含 LVGL、Adafruit BusIO、SensorLib、GFX Library for Ardu
 
 ## 默认固件
 
-`firmware/` 下的 ESP-Brookesia Phone 源码和生成的 Original/V2 合并镜像使用 [firmware/brookesia/README_ZH.md](firmware/brookesia/README_ZH.md) 记录的依赖。重新分发二进制文件前，请复核解析到的托管组件许可证。
+[ESP-Brookesia Phone 源码](../examples/factory/README_ZH.md)和 `firmware/` 下的 V1/V2 合并镜像使用 [组件说明](../examples/factory/components/README_ZH.md) 记录的依赖。重新分发二进制文件前，请复核解析到的托管组件许可证。
 
 ## 许可证摘要
 
