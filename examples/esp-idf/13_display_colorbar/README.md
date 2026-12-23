@@ -1,36 +1,26 @@
 # 13_display_colorbar
 
-[简体中文](README_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-Minimal CO5300 panel test for ESP32-S3-Touch-AMOLED-1.8 and V2 boards.
+## What It Does
 
-## Hardware
+Render eight RGB565 bars over QSPI.
 
-- ESP32-S3-Touch-AMOLED-1.8 board
-- USB data cable
+## Hardware Required
 
-## Build and Flash Directly
+- ESP32-S3-Touch-AMOLED-1.8
+
+## How to Run
 
 ```bash
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash
-```
-
-Replace `PORT` with the serial port for the board.
-
-The serial monitor is optional:
-
-```bash
-idf.py -p PORT monitor
+idf.py build flash monitor
 ```
 
 ## Expected Result
 
-The AMOLED displays eight vertical RGB565 color bars immediately after reset.
+The display shows vertical bars and the serial log reports the detected revision.
 
-## Notes
+## Troubleshooting
 
-- This board connects the CO5300 through QSPI, not MIPI-DSI. Therefore, `esp_lcd_dpi_panel_set_pattern()` is not available.
-- The example directly initializes the managed `esp_lcd_co5300` driver and draws with `esp_lcd_panel_draw_bitmap()`; it does not initialize LVGL or a touch driver.
-- A single I2C address probe detects the V2 board and applies its 16-pixel panel X gap.
+The V2 horizontal offset depends on the touch controller responding at `0x15`.

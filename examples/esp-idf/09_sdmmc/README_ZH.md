@@ -1,32 +1,27 @@
 # 09_sdmmc
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-改编自 ESP32-P4 平台示例的 SDMMC/FAT 文件系统示例。
+## 功能
 
-此移植使用托管 S3 BSP 中的 `bsp_sdcard_mount()`，向挂载的卡写入文件、重命名一个文件、读回两个文件，然后卸载该卡。
+通过 SDMMC 挂载 microSD 卡并测试 FAT 文件操作。
 
-## 硬件
+## 硬件需求
 
-- ESP32-S3-Touch-AMOLED-1.8 开发板
-- USB 数据线
-- FAT 格式化的 microSD 卡
+- ESP32-S3-Touch-AMOLED-1.8
+- 可写的 FAT 格式 microSD 卡
 
-## 构建和烧录
+## 怎么运行
 
 ```bash
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-将 `PORT` 替换为开发板的串口。
+## 预期现象
 
-## 预期结果
+串口输出改名后的文件内容，随后显示卸载结果。
 
-串口监视器会报告 SD 卡挂载、文件写入、重命名、读回和卸载步骤。如果未插入卡或无法挂载卡，示例会记录挂载错误。
+## 常见问题
 
-## 注意事项
-
-- 如果未报告 BSP SD 能力，请先使用 `00_board_check`。
-- 调试卡检测或挂载失败时，请使用已知正常且采用 FAT 格式化的 microSD 卡。
+请使用测试卡，程序可能覆盖根目录中的 `hello.txt`、`foo.txt` 和 `nihao.txt`。

@@ -1,32 +1,27 @@
-# BSP Quick Start
+# 00_bsp_quickstart
 
-[简体中文](README_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-This example is the recommended ESP-IDF starting point for the Waveshare ESP32-S3-Touch-AMOLED-1.8 board.
+## What It Does
 
-It uses the online `waveshare/esp32_s3_touch_amoled_1_8` BSP component instead of checked-in driver copies.
+Adjust brightness and check storage from an LVGL dashboard.
 
-## Features
+## Hardware Required
 
-- Initializes the CO5300 AMOLED panel and CST816 touch controller through the BSP.
-- Starts LVGL and renders a small touch dashboard.
-- Sets display brightness through an LVGL slider and the BSP API.
-- Shows heap and PSRAM information.
-- Probes the onboard SD card through `bsp_sdcard_mount()` at startup and from the on-screen refresh button, then writes `/sdcard/bsp.txt` when a card is present.
+- ESP32-S3-Touch-AMOLED-1.8
+- Optional FAT microSD card
 
-## Build and Flash
+## How to Run
 
 ```bash
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-Replace `PORT` with the serial port for the board.
+## Expected Result
 
-## Notes
+Drag the slider to change brightness. Refresh checks the card and writes `/sdcard/bsp.txt`.
 
-- A missing SD card is reported on screen and in the serial log, but it does not fail the example.
-- The short marker filename remains compatible with FAT volumes when long filename support is disabled.
-- The dependency is declared in [main/idf_component.yml](main/idf_component.yml). During build, IDF Component Manager downloads the BSP into `managed_components`.
-- The custom partition table leaves room for LVGL, BSP, and managed component code.
+## Troubleshooting
+
+The dashboard still works without a card.

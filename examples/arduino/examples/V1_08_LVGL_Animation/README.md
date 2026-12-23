@@ -1,0 +1,23 @@
+# V1_08_LVGL_Animation
+
+[English](README.md) | [简体中文](README_ZH.md)
+
+## What It Does
+
+Control an animated LVGL interface with a slider.
+
+## Hardware Required
+
+- ESP32-S3-Touch-AMOLED-1.8 V1 (SH8601 / FT3168)
+
+## How to Run
+
+Install Arduino-ESP32 as listed in the [repository README](../../../../README.md) and set the sketchbook location to `examples/arduino/`. Select **ESP32S3 Dev Module**, **Flash Size → 16MB (128Mb)** and **Partition Scheme → 16M Flash (3MB APP/9.9MB FATFS)**, then open and upload [the sketch](V1_08_LVGL_Animation.ino).
+
+## Expected Result
+
+Drag the slider to change the panel brightness.
+
+## Troubleshooting
+
+The sketch uses the bundled `ui_a` library.
