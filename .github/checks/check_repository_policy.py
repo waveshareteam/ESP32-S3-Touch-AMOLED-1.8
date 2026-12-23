@@ -31,7 +31,8 @@ def first_party_markdown(repo: Path, config: dict) -> list[Path]:
     roots = config.get("first_party_roots", ["."])
     excluded = config.get("exclude_prefixes", [])
     return [path for path in repo.rglob("*.md")
-            if not any(under_prefix(path.relative_to(repo), prefix) for prefix in excluded)
+            if not {".git", ".ci-template", "managed_components", "build", "gen_bmgr_codes"}.intersection(path.relative_to(repo).parts)
+            and not any(under_prefix(path.relative_to(repo), prefix) for prefix in excluded)
             and any(under_prefix(path.relative_to(repo), prefix) for prefix in roots)]
 
 
@@ -79,13 +80,48 @@ def check(repo: Path, config: dict) -> list[str]:
     return findings
 
 
+def check_product(repo: Path) -> list[str]:
+    # The V1 and V2 sets have different sizes. Check names, then discover
+    # documentation pairs from the actual projects rather than a fixed list.
+    examples = repo / "examples"
+    sketches = sorted((examples / "arduino/examples").glob("*/*.ino"))
+    projects = [p.parent for p in (examples / "esp-idf").glob("*/CMakeLists.txt")]
+    projects.extend([examples / "factory", examples / "factory/original"])
+    findings = []
+    if {p.stem.split("_", 1)[0] for p in sketches} != {"V1", "V2"}:
+        findings.append("Expected both V1 and V2 Arduino sketches")
+    for ino in sketches:
+        if ino.stem != ino.parent.name:
+            findings.append(f"Sketch name mismatch: {ino.relative_to(repo)}")
+        projects.append(ino.parent)
+
+    config = {
+        "first_party_roots": [".", ".github", "docs", "firmware", "examples"],
+        "exclude_prefixes": [
+            "examples/arduino/libraries", "examples/factory/components/brookesia_core",
+            "examples/esp-idf/90_axp2101_pmu/components/XPowersLib",
+        ],
+    }
+    pairs = {path / "README.md" for path in projects}
+    pairs.update(p for p in first_party_markdown(repo, config) if not p.name.endswith("_ZH.md"))
+    config["bilingual_pairs"] = [
+        {"english": str(p.relative_to(repo)), "chinese": str(p.relative_to(repo).with_stem(p.stem + "_ZH"))}
+        for p in sorted(pairs)
+    ]
+    return findings + check(repo, config)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default=".")
-    parser.add_argument("--config", default="repository_policy.json")
+    parser.add_argument("--config")
     args = parser.parse_args()
     try:
-        findings = check(Path(args.repo).resolve(), load_config(Path(args.config)))
+        repo = Path(args.repo).resolve()
+        if args.config:
+            findings = check(repo, load_config(Path(args.config)))
+        else:
+            findings = check_product(repo)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

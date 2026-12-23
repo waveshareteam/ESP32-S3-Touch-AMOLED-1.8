@@ -1,0 +1,72 @@
+name: Product checks
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      idf: ${{ steps.config.outputs.factory_esp_idf }}
+      target: ${{ steps.config.outputs.target }}
+      factory: ${{ steps.route.outputs.factory_firmware }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 -B -m unittest discover -s .github/checks
+          python3 -B .github/checks/check_repository_policy.py
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/esp32-repo-template
+          ref: v1
+          path: .ci-template
+      - id: config
+        run: python3 .ci-template/ci/product_config.py --product .github/product.json --github-output "$GITHUB_OUTPUT"
+      - id: route
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          args=(--all)
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ && "$GITHUB_REF" != refs/tags/* ]]; then
+            args=(--base "$BASE" --head "$HEAD")
+          fi
+          python3 .ci-template/ci/classify_changes.py "${args[@]}" --github-output "$GITHUB_OUTPUT"
+
+  # The shared build covers the V2 factory root. Only V1 has a board definition.
+  factory-v1:
+    needs: check
+    if: needs.check.outputs.factory == 'true'
+    runs-on: ubuntu-latest
+    container: espressif/idf:${{ needs.check.outputs.idf }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/esp32-repo-template
+          ref: v1
+          path: .ci-template
+      - shell: bash
+        env:
+          TARGET: ${{ needs.check.outputs.target }}
+          VERSION: ${{ needs.check.outputs.idf }}
+        run: |
+          . "$IDF_PATH/export.sh"
+          python -m pip install esp-bmgr-assist==0.8.3
+          project=examples/factory/original
+          IDF_TARGET="$TARGET" idf.py -C "$project" -B build/v1 bmgr -b esp32_s3_touch_amoled_1_8
+          idf.py -C "$project" -B build/v1 set-target "$TARGET" build
+          python .ci-template/ci/package_firmware.py --framework esp-idf --project "$project" \
+            --build-dir build/v1 --name factory_v1 --target "$TARGET" --framework-version "$VERSION" \
+            --git-sha "$GITHUB_SHA" --output-dir release-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: factory-firmware-v1
+          path: release-artifacts/factory_v1/bin/factory_v1-combined.bin
+          if-no-files-found: error
