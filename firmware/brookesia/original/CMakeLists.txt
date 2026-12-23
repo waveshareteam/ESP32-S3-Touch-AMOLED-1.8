@@ -9,7 +9,7 @@ project(esp32-s3-touch-amoled-1-8-brookesia-original)
 
 # mcp-c-sdk 2.0.1 triggers GCC 14's conservative bounded-strncpy warning.
 # Keep the managed component unchanged and relax only that warning on its own
-# target, matching the ESP-IDF 5.5 Brookesia reference build.
+# target.
 if(TARGET __idf_espressif__mcp-c-sdk AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
     target_compile_options(__idf_espressif__mcp-c-sdk PRIVATE
         -Wno-error=stringop-truncation

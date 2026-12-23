@@ -62,7 +62,7 @@ jobs:
             --selector "$SELECTOR" \
             --base-ref "$BASE_REF" \
             --head-ref "$HEAD_REF" \
-            --idf-versions v5.5.5,v6.0.2 \
+            --idf-versions v6.1.1 \
             --github-output "$GITHUB_OUTPUT"
 
   change-scope:

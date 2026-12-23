@@ -1,4 +1,4 @@
-# ESP32-S3-Touch-AMOLED-1.8 Brookesia firmware defaults (ESP-IDF 5.5)
+# ESP32-S3-Touch-AMOLED-1.8 Brookesia firmware defaults
 CONFIG_IDF_TARGET="esp32s3"
 CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y

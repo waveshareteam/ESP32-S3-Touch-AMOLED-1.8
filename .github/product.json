@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-S3-Touch-AMOLED-1.8",
+  "product_url": "https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm",
+  "tier": 0,
+  "target": "esp32s3",
+  "esp_idf": { "versions": ["v6.1.1"] },
+  "arduino": {
+    "core": "3.3.11",
+    "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB"
+  },
+  "factory_firmware": { "esp_idf": "v6.1.1" }
+}

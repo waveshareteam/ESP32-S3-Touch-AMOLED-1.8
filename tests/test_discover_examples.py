@@ -153,7 +153,7 @@ class DiscoverExamplesCliTests(unittest.TestCase):
         command = [sys.executable, "-B", "scripts/discover_examples.py", "--surface", surface,
                    "--base-ref", base, "--head-ref", "HEAD", "--github-output", str(output)]
         if surface == "esp-idf":
-            command.extend(("--idf-versions", "v5.5.5,v6.0.2"))
+            command.extend(("--idf-versions", "v6.1.1"))
             expected_count = 2
         else:
             command.extend(("--arduino-core", "3.3.11", "--fqbn",
