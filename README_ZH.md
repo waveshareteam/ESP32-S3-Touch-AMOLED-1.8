@@ -32,7 +32,7 @@
 | V2 显示与触摸 | CO5300 和 CST820 |
 | 电源、运动与时钟 | AXP2101、QMI8658、PCF85063A |
 | 音频与存储卡 | ES8311、麦克风、扬声器功放、SDMMC 接口 microSD 卡 |
-| 板级支持 | 双版本示例和 V2 出厂工程使用托管 BSP，V1 出厂工程使用 ESP Board Manager |
+| 板级支持 | ESP Board Manager 与 `waveshare/waveshare_boards` 0.4.1，V1 和 V2 共用板名 `esp32_s3_touch_amoled_1_8` |
 
 ## 📦 快速开始
 
@@ -46,6 +46,8 @@
 ## 🧪 示例
 
 ### ESP-IDF
+
+在示例目录中执行选板命令 `idf.py bmgr -b esp32_s3_touch_amoled_1_8`。显示工程通过触摸地址自动区分 V1（`0x38`）与 V2（`0x15`），两版均使用单线 SDMMC。
 
 | 示例 | 主要功能 |
 | --- | --- |
@@ -114,7 +116,7 @@
 - [产品页](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm)
 - [Wiki](https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.8/)
 - [开发板细节图](docs/images/ESP32-S3-Touch-AMOLED-1.8-details-1.jpg)
-- [托管 BSP](https://components.espressif.com/components/waveshare/esp32_s3_touch_amoled_1_8)
+- [ESP Board Manager 板包](https://components.espressif.com/components/waveshare/waveshare_boards/versions/0.4.1)
 
 ## 🤝 支持
 

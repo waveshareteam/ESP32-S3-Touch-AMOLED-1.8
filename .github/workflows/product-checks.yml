@@ -13,6 +13,7 @@ jobs:
     outputs:
       idf: ${{ steps.config.outputs.factory_esp_idf }}
       target: ${{ steps.config.outputs.target }}
+      board: ${{ steps.config.outputs.board }}
       factory: ${{ steps.route.outputs.factory_firmware }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +40,7 @@ jobs:
           fi
           python3 .ci-template/ci/classify_changes.py "${args[@]}" --github-output "$GITHUB_OUTPUT"
 
-  # The shared build covers the V2 factory root. Only V1 has a board definition.
+  # The shared build covers the V2 factory root. Keep the original entry point in the same matrix.
   factory-v1:
     needs: check
     if: needs.check.outputs.factory == 'true'
@@ -55,12 +56,13 @@ jobs:
       - shell: bash
         env:
           TARGET: ${{ needs.check.outputs.target }}
+          BOARD: ${{ needs.check.outputs.board }}
           VERSION: ${{ needs.check.outputs.idf }}
         run: |
           . "$IDF_PATH/export.sh"
           python -m pip install esp-bmgr-assist==0.8.3
           project=examples/factory/original
-          IDF_TARGET="$TARGET" idf.py -C "$project" -B build/v1 bmgr -b esp32_s3_touch_amoled_1_8
+          IDF_TARGET="$TARGET" idf.py -C "$project" -B build/v1 bmgr -b "$BOARD"
           idf.py -C "$project" -B build/v1 set-target "$TARGET" build
           python .ci-template/ci/package_firmware.py --framework esp-idf --project "$project" \
             --build-dir build/v1 --name factory_v1 --target "$TARGET" --framework-version "$VERSION" \

@@ -32,7 +32,7 @@ Start with the serial board check or the interactive brightness dashboard. Choos
 | V2 display and touch | CO5300 and CST820 |
 | Power, motion and time | AXP2101, QMI8658 and PCF85063A |
 | Audio and storage | ES8311, microphone, speaker amplifier and SDMMC microSD |
-| Board support | Managed BSP for dual-revision examples and V2 firmware, ESP Board Manager for V1 firmware |
+| Board support | ESP Board Manager with `waveshare/waveshare_boards` 0.4.1, using `esp32_s3_touch_amoled_1_8` for V1 and V2 |
 
 ## 📦 Quick Start
 
@@ -46,6 +46,8 @@ To restore the factory demo, download the matching `FactoryOnly` image from [fir
 ## 🧪 Examples
 
 ### ESP-IDF
+
+Run `idf.py bmgr -b esp32_s3_touch_amoled_1_8` in the example directory. Display projects detect V1 (`0x38`) or V2 (`0x15`) from the touch address. Both revisions use one-bit SDMMC.
 
 | Example | Main feature |
 | --- | --- |
@@ -114,7 +116,7 @@ Both [V1](examples/factory/original/) and [V2](examples/factory/) factory projec
 - [Product page](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm)
 - [Wiki](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8/)
 - [Board details](docs/images/ESP32-S3-Touch-AMOLED-1.8-details-1.jpg)
-- [Managed BSP](https://components.espressif.com/components/waveshare/esp32_s3_touch_amoled_1_8)
+- [Board definitions](https://components.espressif.com/components/waveshare/waveshare_boards/versions/0.4.1)
 
 ## 🤝 Support
 

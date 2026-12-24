@@ -4,6 +4,7 @@
   "product_url": "https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm",
   "tier": 0,
   "target": "esp32s3",
+  "board_manager": { "board": "esp32_s3_touch_amoled_1_8" },
   "esp_idf": { "versions": ["v6.1.1"] },
   "arduino": {
     "core": "3.3.11",
@@ -11,6 +12,7 @@
   },
   "factory_firmware": { "esp_idf": "v6.1.1" },
   "overrides": {
+    "ci_routing": { "global_build_patterns": ["examples/board/**"] },
     "markdown_audit": {
       "classification_rules": [{
         "category": "first_party_customer",

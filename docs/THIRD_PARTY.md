@@ -8,7 +8,7 @@ This repository includes source examples, firmware assets, managed component ref
 
 Most ESP-IDF examples use components resolved by the ESP-IDF Component Manager, including:
 
-- `waveshare/esp32_s3_touch_amoled_1_8`
+- `waveshare/waveshare_boards`
 - `waveshare/pcf85063a`
 - `waveshare/qmi8658`
 
@@ -22,7 +22,7 @@ The `examples/esp-idf/90_axp2101_pmu` diagnostic includes a local XPowersLib por
 
 ## Default Firmware
 
-The ESP-Brookesia Phone [source](../examples/factory/) and the V1/V2 images in `firmware/` use the dependencies documented in [the component guide](../examples/factory/components/README.md). Review the resolved managed-component licenses before redistributing a binary.
+The ESP-Brookesia Phone [source](../examples/factory/) uses the dependencies documented in [the component guide](../examples/factory/components/README.md). Review the resolved managed-component licenses before redistributing a binary.
 
 ## License Summary
 

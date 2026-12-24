@@ -8,7 +8,7 @@
 
 多数 ESP-IDF 示例通过 ESP-IDF Component Manager 解析组件，包括：
 
-- `waveshare/esp32_s3_touch_amoled_1_8`
+- `waveshare/waveshare_boards`
 - `waveshare/pcf85063a`
 - `waveshare/qmi8658`
 
@@ -20,7 +20,7 @@ Arduino 示例树包含 LVGL、Adafruit BusIO、SensorLib、GFX Library for Ardu
 
 ## 默认固件
 
-[ESP-Brookesia Phone 源码](../examples/factory/README_ZH.md)和 `firmware/` 下的 V1/V2 合并镜像使用 [组件说明](../examples/factory/components/README_ZH.md) 记录的依赖。重新分发二进制文件前，请复核解析到的托管组件许可证。
+[ESP-Brookesia Phone 源码](../examples/factory/README_ZH.md)使用 [组件说明](../examples/factory/components/README_ZH.md) 记录的依赖。重新分发二进制文件前，请复核解析到的托管组件许可证。
 
 ## 许可证摘要
 
