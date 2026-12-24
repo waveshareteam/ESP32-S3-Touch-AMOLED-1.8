@@ -79,7 +79,7 @@ factory_audio_owner_t factory_audio_session_get_owner(void);
 const char *factory_audio_owner_name(factory_audio_owner_t owner);
 
 /**************************************************************************************************
- * BSP Extra interface
+ * Factory audio interface
  * Mainly provided some I2S Codec interfaces.
  **************************************************************************************************/
 /**

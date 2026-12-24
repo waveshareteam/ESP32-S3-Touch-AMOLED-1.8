@@ -174,7 +174,7 @@ extern "C" void app_main(void)
     );
 
     LvLock::registerCallbacks([](int timeout_ms) {
-        // The BSP uses zero as an indefinite wait. Brookesia's negative
+        // The LVGL port uses zero as an indefinite wait. Brookesia's negative
         // default therefore maps directly to that board-level contract.
         return lvgl_port_lock(timeout_ms < 0 ? 0U : static_cast<uint32_t>(timeout_ms));
     }, []() {

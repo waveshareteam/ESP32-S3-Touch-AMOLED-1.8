@@ -17,6 +17,7 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "factory_board.h"
+#include "amoled_io.h"
 #include "factory_audio.h"
 
 static const char *TAG = "factory_audio";
@@ -84,8 +85,8 @@ static void codec_resources_release(void)
 
 static esp_err_t codec_resources_init(void)
 {
-    factory_audio_wiring_t wiring;
-    esp_err_t result = factory_audio_wiring(&wiring);
+    amoled_audio_wiring_t wiring;
+    esp_err_t result = amoled_audio_wiring(&wiring);
     if (result != ESP_OK) return result;
 
     i2c_master_bus_handle_t i2c_bus = factory_i2c_bus();
@@ -118,13 +119,9 @@ static esp_err_t codec_resources_init(void)
     s_gpio_if = audio_codec_new_gpio();
     if (!s_gpio_if) { result = ESP_ERR_NO_MEM; goto fail; }
     audio_codec_i2c_cfg_t codec_i2c_cfg = {
-#ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
         // The Board Manager codec API takes the bus handle and clock directly.
-        .clock_speed_hz = 100000,
-#else
-        .port = wiring.i2c_port,
-#endif
-        .addr = ES8311_CODEC_DEFAULT_ADDR,
+        .clock_speed_hz = wiring.frequency,
+        .addr = wiring.address,
         .bus_handle = i2c_bus,
     };
     s_i2c_ctrl_if = audio_codec_new_i2c_ctrl(&codec_i2c_cfg);
@@ -134,22 +131,10 @@ static esp_err_t codec_resources_init(void)
     es8311_codec_cfg_t es8311_cfg = {
         .ctrl_if = s_i2c_ctrl_if,
         .gpio_if = s_gpio_if,
-#ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
         .sys_cfg = { .is_master = false, .no_mclk = false },
         .adc_cfg = { .digital_mic = false },
         .dac_cfg = { .ref_enable = false },
-        .pa_cfg = { .pa_pin = wiring.pa, .pa_active_low = false, .hw_gain = gain },
-#else
-        .codec_mode = ESP_CODEC_DEV_WORK_MODE_BOTH,
-        .pa_pin = wiring.pa,
-        .pa_reverted = false,
-        .master_mode = false,
-        .use_mclk = true,
-        .digital_mic = false,
-        .invert_mclk = false,
-        .invert_sclk = false,
-        .hw_gain = gain,
-#endif
+        .pa_cfg = { .pa_pin = wiring.pa, .pa_active_low = wiring.pa_active_low, .hw_gain = gain },
     };
     s_es8311_if = es8311_codec_new(&es8311_cfg);
     if (!s_es8311_if) { result = ESP_ERR_NO_MEM; goto fail; }

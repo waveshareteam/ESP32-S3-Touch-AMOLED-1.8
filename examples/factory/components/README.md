@@ -2,7 +2,7 @@
 
 [简体中文](README_ZH.md)
 
-V1 reads board descriptors from `waveshare/waveshare_boards` 0.3.9. V2 uses the managed BSP 2.0.3 for CO5300 and CST820.
+Both factory projects use `waveshare/waveshare_boards` 0.4.1. The display and touch controller share a reset before address detection. V2 uses a 16-pixel horizontal offset and retains battery monitoring while skipping V1 rail and charger initialization.
 
 ## Applications
 

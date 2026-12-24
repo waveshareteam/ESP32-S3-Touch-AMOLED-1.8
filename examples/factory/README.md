@@ -15,6 +15,8 @@ ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 / CST820). Add a speaker for audio and a FA
 Activate ESP-IDF v6.1.1 and run these commands in this directory.
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
@@ -25,4 +27,4 @@ The launcher opens with 11 apps. Music and voice prompts are included in the SPI
 
 ## Troubleshooting
 
-V2 uses the managed BSP 2.0.3. For SH8601 hardware use the [V1 project](original/).
+Both revisions share one board name. Touch address `0x15` selects CO5300 and CST820, and `0x38` selects SH8601 and FT3168. Check the touch connection if neither responds.

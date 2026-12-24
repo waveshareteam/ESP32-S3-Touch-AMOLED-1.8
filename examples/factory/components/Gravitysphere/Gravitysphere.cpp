@@ -81,7 +81,7 @@ bool Gravitysphere::initImu()
 
     // The module address depends on the board revision/strap.  Probe before
     // registering the driver device so a failed high-address attempt cannot
-    // leave a duplicate I2C device handle on the shared BSP bus.
+    // leave a duplicate I2C device handle on the shared I2C bus.
     constexpr uint16_t candidate_addresses[] = {
         QMI8658_ADDRESS_HIGH,
         QMI8658_ADDRESS_LOW,

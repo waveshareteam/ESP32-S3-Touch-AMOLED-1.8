@@ -20,7 +20,7 @@ CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=y
 
 CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
 # Brookesia installs the full 1.8 application suite and initializes the
-# display/audio BSP from app_main. Use a main stack large enough for BSP/LVGL
+# display and audio services from app_main. Use a main stack large enough for display and LVGL
 # bring-up on both the Original and V2 panel profiles.
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=20480
 CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y

@@ -27,4 +27,4 @@ The launcher opens with 11 apps. Music and voice prompts are included in the SPI
 
 ## Troubleshooting
 
-V1 uses waveshare/waveshare_boards 0.3.9. For CO5300 hardware use the [V2 project](../).
+Both revisions share one board name. Touch address `0x15` selects CO5300 and CST820, and `0x38` selects SH8601 and FT3168. Check the touch connection if neither responds.

@@ -27,7 +27,7 @@ typedef struct {
 } rtc_service_status_t;
 
 /**
- * @brief Initialize the PCF85063A on the board BSP I2C bus and synchronize
+ * @brief Initialize the PCF85063A on the shared I2C bus and synchronize
  *        system time if the RTC contains a valid calendar value.
  */
 esp_err_t rtc_service_init(void);

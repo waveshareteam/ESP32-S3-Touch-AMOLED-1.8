@@ -14,17 +14,10 @@ extern "C" {
 #define FACTORY_SPIFFS_MOUNT_POINT "/spiffs"
 #define FACTORY_SD_MOUNT_POINT "/sdcard"
 
-typedef struct {
-    int i2s_port;
-    i2c_port_t i2c_port;
-    i2s_std_gpio_config_t pins;
-    gpio_num_t pa;
-} factory_audio_wiring_t;
-
 lv_display_t *factory_display_start(const lvgl_port_cfg_t *config);
 esp_err_t factory_brightness(int percent);
 i2c_master_bus_handle_t factory_i2c_bus(void);
-esp_err_t factory_audio_wiring(factory_audio_wiring_t *wiring);
+i2c_master_dev_handle_t factory_pmu_device(void);
 esp_err_t factory_spiffs_mount(void);
 esp_err_t factory_sdcard_mount(void);
 sdmmc_card_t **factory_card_slot(void);

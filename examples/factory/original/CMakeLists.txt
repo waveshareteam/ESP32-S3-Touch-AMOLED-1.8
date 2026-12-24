@@ -1,11 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 
 set(IDF_TARGET esp32s3)
-set(SDKCONFIG_DEFAULTS
-    "${CMAKE_CURRENT_LIST_DIR}/components/gen_bmgr_codes/board_manager.defaults"
-    "${CMAKE_CURRENT_LIST_DIR}/../sdkconfig.defaults"
-    "${CMAKE_CURRENT_LIST_DIR}/sdkconfig.defaults")
-set(EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/../components")
+set(AMOLED_LVGL ON)
+get_filename_component(AMOLED_FACTORY_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+# Do not pick up the other build's generated board sources.
+file(GLOB factory_components "${AMOLED_FACTORY_ROOT}/components/*")
+foreach(component IN LISTS factory_components)
+    if(EXISTS "${component}/CMakeLists.txt" AND NOT component MATCHES "/gen_bmgr_codes$")
+        list(APPEND EXTRA_COMPONENT_DIRS "${component}")
+    endif()
+endforeach()
+include("../../board/project.cmake")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(esp32-s3-touch-amoled-1-8-brookesia-original)

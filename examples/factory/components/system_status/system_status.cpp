@@ -31,7 +31,6 @@ namespace {
 
 constexpr char TAG[] = "system_status";
 
-constexpr uint16_t AXP2101_I2C_ADDRESS = 0x34;
 constexpr uint16_t TCA9554_I2C_ADDRESS = 0x20;
 constexpr uint16_t QMI8658_I2C_ADDRESS_HIGH = 0x6A;
 constexpr uint16_t QMI8658_I2C_ADDRESS_LOW = 0x6B;
@@ -40,7 +39,6 @@ constexpr uint8_t AXP2101_IC_TYPE_REG = 0x03;
 constexpr uint8_t AXP2101_BATTERY_PERCENT_REG = 0xA4;
 constexpr uint8_t AXP2101_CHIP_ID = 0x4A;
 
-constexpr uint32_t AXP2101_I2C_SPEED_HZ = 400000;
 constexpr int I2C_TIMEOUT_MS = 100;
 constexpr uint32_t MONITOR_STOP_TIMEOUT_MS = 4000;
 constexpr unsigned BATTERY_TRANSIENT_ERROR_LIMIT = 3;
@@ -253,7 +251,7 @@ public:
 
         // No new event callback can queue work after this point. The monitor
         // task is deliberately allowed to finish any bounded I2C transaction;
-        // deleting it while the shared BSP bus is locked can corrupt the bus.
+        // deleting it while the shared I2C bus is locked can corrupt the bus.
         unregisterEventHandlers();
 
         const TickType_t poll_delay = pdMS_TO_TICKS(10);
@@ -593,26 +591,13 @@ private:
             return ESP_OK;
         }
 
-        const i2c_master_bus_handle_t bus = factory_i2c_bus();
-        if (bus == nullptr) {
+        _pmu_device = factory_pmu_device();
+        if (_pmu_device == nullptr) {
             return ESP_ERR_INVALID_STATE;
         }
 
-        const i2c_device_config_t device_config = {
-            .dev_addr_length = I2C_ADDR_BIT_LEN_7,
-            .device_address = AXP2101_I2C_ADDRESS,
-            .scl_speed_hz = AXP2101_I2C_SPEED_HZ,
-            .scl_wait_us = 0,
-            .flags = {},
-        };
-        esp_err_t result = i2c_master_bus_add_device(bus, &device_config, &_pmu_device);
-        if (result != ESP_OK) {
-            _pmu_device = nullptr;
-            return result;
-        }
-
         uint8_t chip_id = 0;
-        result = readRegisters(AXP2101_IC_TYPE_REG, &chip_id, sizeof(chip_id));
+        esp_err_t result = readRegisters(AXP2101_IC_TYPE_REG, &chip_id, sizeof(chip_id));
         if (result != ESP_OK || chip_id != AXP2101_CHIP_ID) {
             ESP_LOGW(
                 TAG,
@@ -849,10 +834,8 @@ private:
 
     void cleanupDevice()
     {
-        if (_pmu_device != nullptr) {
-            i2c_master_bus_rm_device(_pmu_device);
-            _pmu_device = nullptr;
-        }
+        // The power manager owns the AXP2101. Only drop our borrowed reference.
+        _pmu_device = nullptr;
     }
 
     StatusBar *_status_bar = nullptr;

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-V1 从 `waveshare/waveshare_boards` 0.3.9 读取板级配置。V2 使用托管 BSP 2.0.3 驱动 CO5300 和 CST820。
+两版出厂工程使用 `waveshare/waveshare_boards` 0.4.1。屏幕和触摸共享一次复位，随后按触摸地址选择驱动。V2 采用 16 像素水平偏移，保留电池状态读取，跳过 V1 电源轨和充电初始化。
 
 ## 应用
 

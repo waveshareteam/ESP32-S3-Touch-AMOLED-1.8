@@ -15,6 +15,8 @@ ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 / CST820)。播放音频需接扬声器，�
 激活 ESP-IDF v6.1.1 后在当前目录运行下列命令。
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
@@ -25,4 +27,4 @@ idf.py build flash monitor
 
 ## 常见问题
 
-V2 使用托管 BSP 2.0.3，SH8601 硬件请改用 [V1 工程](original/README_ZH.md)。
+两版共用同一板名。触摸地址 `0x15` 对应 CO5300 和 CST820，`0x38` 对应 SH8601 和 FT3168，均无应答时请检查触摸连接。

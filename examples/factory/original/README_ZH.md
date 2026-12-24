@@ -27,4 +27,4 @@ idf.py build flash monitor
 
 ## 常见问题
 
-V1 使用 waveshare/waveshare_boards 0.3.9，CO5300 硬件请改用 [V2 工程](../README_ZH.md)。
+两版共用同一板名。触摸地址 `0x15` 对应 CO5300 和 CST820，`0x38` 对应 SH8601 和 FT3168，均无应答时请检查触摸连接。
