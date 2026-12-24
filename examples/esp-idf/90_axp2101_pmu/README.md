@@ -14,6 +14,8 @@ Inspect the AXP2101 power rails and battery status.
 ## How to Run
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
@@ -24,4 +26,4 @@ The log lists enabled rails and their voltages.
 
 ## Troubleshooting
 
-The project disables the PMU interrupt pin by default.
+The project disables the PMU interrupt pin by default. The example applies charger settings only after detecting V1.

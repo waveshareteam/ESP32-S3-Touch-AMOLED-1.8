@@ -14,6 +14,8 @@
 ## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
@@ -24,4 +26,4 @@ idf.py build flash monitor
 
 ## 常见问题
 
-工程默认禁用 PMU 中断引脚。
+工程默认禁用 PMU 中断引脚。仅识别为 V1 时才设置充电参数。

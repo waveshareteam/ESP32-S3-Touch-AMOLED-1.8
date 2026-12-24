@@ -13,7 +13,7 @@ static XPowersPMU PMU;
 extern int pmu_register_read(uint8_t devAddr, uint8_t regAddr, uint8_t *data, uint8_t len);
 extern int pmu_register_write_byte(uint8_t devAddr, uint8_t regAddr, uint8_t *data, uint8_t len);
 
-esp_err_t pmu_init()
+esp_err_t pmu_init(bool configure_charger)
 {
     if (PMU.begin(AXP2101_SLAVE_ADDRESS, pmu_register_read, pmu_register_write_byte))
     {
@@ -109,9 +109,10 @@ esp_err_t pmu_init()
     PMU.enableSystemVoltageMeasure();
     PMU.enableTemperatureMeasure();
 
-    // It is necessary to disable the detection function of the TS pin on the board
-    // without the battery temperature detection function, otherwise it will cause abnormal charging
-    PMU.disableTSPinMeasure();
+    // Preserve V2 and unknown-board charger settings, as in the board pack.
+    if (configure_charger) {
+        PMU.disableTSPinMeasure();
+    }
 
     // Disable all interrupts
     PMU.disableIRQ(XPOWERS_AXP2101_ALL_IRQ);
@@ -126,15 +127,12 @@ esp_err_t pmu_init()
         // XPOWERS_AXP2101_PKEY_NEGATIVE_IRQ | XPOWERS_AXP2101_PKEY_POSITIVE_IRQ   |   //POWER KEY
     );
 
-    // Set the precharge charging current
-    PMU.setPrechargeCurr(XPOWERS_AXP2101_PRECHARGE_50MA);
-    // Set constant current charge current limit
-    PMU.setChargerConstantCurr(XPOWERS_AXP2101_CHG_CUR_400MA);
-    // Set stop charging termination current
-    PMU.setChargerTerminationCurr(XPOWERS_AXP2101_CHG_ITERM_25MA);
-
-    // Set charge cut-off voltage
-    PMU.setChargeTargetVoltage(XPOWERS_AXP2101_CHG_VOL_4V2);
+    if (configure_charger) {
+        PMU.setPrechargeCurr(XPOWERS_AXP2101_PRECHARGE_50MA);
+        PMU.setChargerConstantCurr(XPOWERS_AXP2101_CHG_CUR_400MA);
+        PMU.setChargerTerminationCurr(XPOWERS_AXP2101_CHG_ITERM_25MA);
+        PMU.setChargeTargetVoltage(XPOWERS_AXP2101_CHG_VOL_4V2);
+    }
 
     // Read battery percentage
     ESP_LOGI(TAG, "battery percentage:%d %%", PMU.getBatteryPercent());

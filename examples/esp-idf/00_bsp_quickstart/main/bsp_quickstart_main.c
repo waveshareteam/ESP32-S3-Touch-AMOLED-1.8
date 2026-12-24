@@ -10,12 +10,13 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-#include "bsp/esp-bsp.h"
+#include "amoled_io.h"
+#include "amoled_lvgl.h"
 #include "lvgl.h"
 
 static const char *TAG = "bsp_quickstart";
 
-#define SD_MARKER_PATH BSP_SD_MOUNT_POINT "/bsp.txt"
+#define SD_MARKER_PATH "/sdcard/bsp.txt"
 
 static lv_obj_t *s_heap_label;
 static lv_obj_t *s_sd_label;
@@ -74,7 +75,7 @@ static void example_probe_sdcard(void)
 {
     example_set_sd_status("SD card: checking...");
 
-    esp_err_t ret = bsp_sdcard_mount();
+    esp_err_t ret = amoled_mount_sd(NULL);
     if (ret != ESP_OK) {
         example_set_sd_status("SD card: %s", esp_err_to_name(ret));
         ESP_LOGW(TAG, "SD card mount skipped or failed: %s", esp_err_to_name(ret));
@@ -94,7 +95,7 @@ static void example_probe_sdcard(void)
         ESP_LOGI(TAG, "Wrote %s", SD_MARKER_PATH);
     }
 
-    ret = bsp_sdcard_unmount();
+    ret = amoled_unmount_sd();
     if (ret != ESP_OK) {
         ESP_LOGW(TAG, "SD card unmount returned %s", esp_err_to_name(ret));
     }
@@ -105,7 +106,7 @@ static void example_brightness_event_cb(lv_event_t *event)
     lv_obj_t *slider = lv_event_get_target(event);
     const int32_t brightness = lv_slider_get_value(slider);
 
-    esp_err_t ret = bsp_display_brightness_set(brightness);
+    esp_err_t ret = amoled_brightness(brightness);
     if (ret != ESP_OK) {
         ESP_LOGW(TAG, "Brightness update failed: %s", esp_err_to_name(ret));
         return;
@@ -201,19 +202,20 @@ static void example_create_dashboard(void)
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Starting Waveshare ESP32-S3-Touch-AMOLED-1.8 BSP quick start");
+    ESP_LOGI(TAG, "Starting Waveshare ESP32-S3-Touch-AMOLED-1.8 Board Manager quick start");
 
-    lv_display_t *display = bsp_display_start();
+    const lvgl_port_cfg_t port = ESP_LVGL_PORT_INIT_CONFIG();
+    lv_display_t *display = amoled_lvgl_start(&port, 100, true);
     if (display == NULL) {
         ESP_LOGE(TAG, "Display initialization failed");
         abort();
     }
 
-    ESP_ERROR_CHECK(bsp_display_brightness_set(80));
+    ESP_ERROR_CHECK(amoled_brightness(80));
 
-    if (bsp_display_lock(1000)) {
+    if (lvgl_port_lock(1000)) {
         example_create_dashboard();
-        bsp_display_unlock();
+        lvgl_port_unlock();
     } else {
         ESP_LOGE(TAG, "Could not lock LVGL to create dashboard");
     }

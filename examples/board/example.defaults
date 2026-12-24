@@ -1,0 +1,6 @@
+# Preserve the IDF defaults used before board selection. Individual example
+# settings (including 240 MHz and 64-byte cache lines) are loaded last.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_32B=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384

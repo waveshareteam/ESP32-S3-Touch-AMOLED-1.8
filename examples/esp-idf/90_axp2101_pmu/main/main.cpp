@@ -8,7 +8,8 @@
 #include "sdkconfig.h"
 #include "freertos/queue.h"
 #include "driver/i2c_master.h"
-#include "board_variant.h"
+#include "amoled_io.h"
+#include "esp_board_periph.h"
 
 #define PMU_INPUT_PIN (gpio_num_t) CONFIG_PMU_INTERRUPT_PIN /*!< axp power chip interrupt Pin*/
 
@@ -34,7 +35,7 @@ static i2c_master_bus_handle_t pmu_i2c_bus = NULL;
 static i2c_master_dev_handle_t pmu_i2c_dev = NULL;
 static uint8_t pmu_i2c_dev_addr = 0;
 
-extern esp_err_t pmu_init();
+extern esp_err_t pmu_init(bool configure_charger);
 extern esp_err_t i2c_init(void);
 extern void pmu_isr_handler();
 
@@ -153,20 +154,25 @@ int pmu_register_write_byte(uint8_t devAddr, uint8_t regAddr, uint8_t *data, uin
  */
 esp_err_t i2c_init(void)
 {
-    i2c_master_bus_config_t i2c_conf = {};
+    i2c_master_bus_config_t i2c_conf;
+    ESP_RETURN_ON_ERROR(amoled_i2c_config(&i2c_conf), TAG, "I2C config");
     i2c_conf.i2c_port = I2C_MASTER_NUM;
     i2c_conf.sda_io_num = I2C_MASTER_SDA_IO;
     i2c_conf.scl_io_num = I2C_MASTER_SCL_IO;
     i2c_conf.clk_source = I2C_CLK_SRC_DEFAULT;
     i2c_conf.glitch_ignore_cnt = 7;
     i2c_conf.flags.enable_internal_pullup = true;
-    return i2c_new_master_bus(&i2c_conf, &pmu_i2c_bus);
+    ESP_RETURN_ON_ERROR(esp_board_periph_override_config("i2c_master", &i2c_conf, sizeof(i2c_conf)),
+                        TAG, "PMU bus configuration");
+    return amoled_i2c_start(&pmu_i2c_bus);
 }
 
 extern "C" void app_main(void)
 {
-    board_variant_t variant = board_variant_detect();
-    ESP_LOGI(TAG, "Running on %s", board_variant_to_name(variant));
+    ESP_ERROR_CHECK(amoled_diagnostic_bus());
+    bool v2 = false;
+    const bool detected = amoled_probe_revision(&v2) == ESP_OK;
+    ESP_LOGI(TAG, "Running on %s", !detected ? "unknown" : v2 ? "CO5300 + CST820" : "SH8601 + FT3168");
 
     // create a queue to handle gpio event from isr
     gpio_evt_queue = xQueueCreate(5, sizeof(uint32_t));
@@ -178,7 +184,7 @@ extern "C" void app_main(void)
 
     ESP_LOGI(TAG, "I2C initialized successfully");
 
-    ESP_ERROR_CHECK(pmu_init());
+    ESP_ERROR_CHECK(pmu_init(detected && !v2));
 
     xTaskCreate(pmu_hander_task, "App/pwr", 4 * 1024, NULL, 10, NULL);
 }

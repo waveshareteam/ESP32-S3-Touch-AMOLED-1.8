@@ -2,6 +2,4 @@ version: "1.0.0"
 
 dependencies:
   idf: "==6.1.1"
-  espressif/esp_lcd_co5300:
-    version: "^2.1.0"
-    public: true
+  waveshare/waveshare_boards: "0.4.1"

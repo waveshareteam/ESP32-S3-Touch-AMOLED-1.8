@@ -5,3 +5,4 @@ dependencies:
   waveshare/qmi8658:
     version: "^2.0.0"
     public: true
+  waveshare/waveshare_boards: "0.4.1"

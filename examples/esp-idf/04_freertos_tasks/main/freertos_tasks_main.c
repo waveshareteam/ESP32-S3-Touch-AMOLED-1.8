@@ -1,3 +1,4 @@
+#include "amoled_io.h"
 #include <inttypes.h>
 #include <stdio.h>
 
@@ -45,6 +46,7 @@ static void consumer_task(void *arg)
 
 void app_main(void)
 {
+    amoled_print_board();
     printf("\nFreeRTOS Tasks Demo\n");
     printf("This demo creates a producer task, a consumer task, and a queue.\n");
 

@@ -5,3 +5,4 @@ dependencies:
   waveshare/pcf85063a:
     version: "^2.0.0"
     public: true
+  waveshare/waveshare_boards: "0.4.1"

@@ -13,6 +13,8 @@
 ## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
@@ -23,4 +25,4 @@ idf.py build flash monitor
 
 ## 常见问题
 
-V2 的水平偏移取决于触摸控制器是否在 `0x15` 应答。
+选屏前需要触摸控制器应答。V2 在 `0x15` 应答，横向偏移为 16 像素，V1 在 `0x38` 应答，偏移为零。

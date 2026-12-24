@@ -14,6 +14,8 @@
 ## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
@@ -24,4 +26,4 @@ idf.py build flash monitor
 
 ## 常见问题
 
-程序探测触摸地址 `0x15` 选择音量，可在 **Example audio configuration** 调整两版预设值。
+程序通过触摸地址 `0x15` 识别 V2，探测失败时使用原版音量，可在 **Example audio configuration** 调整两版预设值。

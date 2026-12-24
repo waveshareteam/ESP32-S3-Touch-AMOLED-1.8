@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "board_variant.h"
+#include "amoled_io.h"
 #include "driver/i2c_master.h"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -11,9 +11,6 @@
 #include "freertos/task.h"
 #include "qmi8658.h"
 
-#define BOARD_I2C_PORT I2C_NUM_0
-#define BOARD_I2C_SCL_IO 14
-#define BOARD_I2C_SDA_IO 15
 #define IMU_SAMPLE_PERIOD_MS 200
 #define IMU_PROBE_TIMEOUT_MS 100
 #define QMI8658_RESET_REGISTER 0x60
@@ -22,26 +19,6 @@
 #define QMI8658_RESET_DELAY_MS 20
 
 static const char *TAG = "qmi8658_imu";
-
-static esp_err_t board_i2c_init(i2c_master_bus_handle_t *bus_handle)
-{
-    if (bus_handle == NULL) {
-        return ESP_ERR_INVALID_ARG;
-    }
-
-    const i2c_master_bus_config_t bus_config = {
-        .i2c_port = BOARD_I2C_PORT,
-        .sda_io_num = BOARD_I2C_SDA_IO,
-        .scl_io_num = BOARD_I2C_SCL_IO,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags = {
-            .enable_internal_pullup = true,
-        },
-    };
-
-    return i2c_new_master_bus(&bus_config, bus_handle);
-}
 
 static esp_err_t qmi8658_detect_address(i2c_master_bus_handle_t bus_handle, uint8_t *address)
 {
@@ -113,12 +90,14 @@ static esp_err_t qmi8658_configure(qmi8658_dev_t *imu)
 
 void app_main(void)
 {
-    const board_variant_t variant = board_variant_detect();
-    ESP_LOGI(TAG, "Running on %s", board_variant_to_name(variant));
+    ESP_ERROR_CHECK(amoled_diagnostic_bus());
+    bool v2 = false;
+    const bool detected = amoled_probe_revision(&v2) == ESP_OK;
+    ESP_LOGI(TAG, "Running on %s", !detected ? "unknown" : v2 ? "CO5300 + CST820" : "SH8601 + FT3168");
     ESP_LOGI(TAG, "QMI8658 component version %s", QMI8658_LIBRARY_VERSION);
 
     i2c_master_bus_handle_t bus_handle = NULL;
-    esp_err_t ret = board_i2c_init(&bus_handle);
+    esp_err_t ret = amoled_i2c_start(&bus_handle);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "I2C bus init failed: %s", esp_err_to_name(ret));
         return;

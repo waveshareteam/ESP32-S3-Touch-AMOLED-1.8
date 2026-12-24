@@ -16,6 +16,8 @@ Join a wireless network in station mode.
 Enter the SSID and password under **Example Wi-Fi station configuration**.
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py menuconfig
 idf.py build flash monitor

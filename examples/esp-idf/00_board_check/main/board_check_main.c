@@ -1,7 +1,10 @@
 #include <inttypes.h>
 #include <stdio.h>
 
-#include "bsp/esp-bsp.h"
+#include "amoled_io.h"
+#include "dev_display_lcd.h"
+#include "dev_fs_fat.h"
+#include "esp_board_manager.h"
 #include "esp_chip_info.h"
 #include "esp_flash.h"
 #include "esp_heap_caps.h"
@@ -27,6 +30,14 @@ static void print_chip_features(uint32_t features)
 
 void app_main(void)
 {
+    amoled_print_board();
+    i2c_master_bus_config_t i2c;
+    const dev_display_lcd_config_t *lcd;
+    ESP_ERROR_CHECK(amoled_i2c_config(&i2c));
+    ESP_ERROR_CHECK(esp_board_manager_get_device_config("display_lcd", (void **)&lcd));
+    const dev_fs_fat_config_t *sd;
+    ESP_ERROR_CHECK(esp_board_manager_get_device_config("fs_sdcard", (void **)&sd));
+    const dev_fs_fat_sdmmc_pins_t *pins = &sd->sub_cfg.sdmmc.pins;
     esp_chip_info_t chip_info;
     uint32_t flash_size = 0;
 
@@ -47,12 +58,12 @@ void app_main(void)
         ESP_LOGW(TAG, "Failed to read flash size");
     }
 
-    printf("BSP display: %s (%dx%d)\n", BSP_CAPS_DISPLAY ? "yes" : "no", BSP_LCD_H_RES, BSP_LCD_V_RES);
-    printf("BSP touch: %s\n", BSP_CAPS_TOUCH ? "yes" : "no");
-    printf("BSP audio speaker/mic: %s/%s\n", BSP_CAPS_AUDIO_SPEAKER ? "yes" : "no", BSP_CAPS_AUDIO_MIC ? "yes" : "no");
-    printf("BSP SD card: %s\n", BSP_CAPS_SDCARD ? "yes" : "no");
-    printf("I2C pins: SDA=%d SCL=%d\n", BSP_I2C_SDA, BSP_I2C_SCL);
-    printf("SD pins: CMD=%d CLK=%d D0=%d\n", BSP_SD_CMD, BSP_SD_CLK, BSP_SD_D0);
+    printf("Board display: %s (%dx%d)\n", esp_board_manager_check_name("display_lcd") ? "yes" : "no", lcd->lcd_width, lcd->lcd_height);
+    printf("Board touch: %s\n", esp_board_manager_check_name("lcd_touch") ? "yes" : "no");
+    printf("Board audio speaker/mic: %s/%s\n", esp_board_manager_check_name("audio_dac") ? "yes" : "no", esp_board_manager_check_name("audio_adc") ? "yes" : "no");
+    printf("Board SD card: %s\n", esp_board_manager_check_name("fs_sdcard") ? "yes" : "no");
+    printf("I2C pins: SDA=%d SCL=%d\n", i2c.sda_io_num, i2c.scl_io_num);
+    printf("SD pins: CMD=%d CLK=%d D0=%d\n", pins->cmd, pins->clk, pins->d0);
 
     if (esp_psram_is_initialized()) {
         printf("PSRAM: initialized\n");

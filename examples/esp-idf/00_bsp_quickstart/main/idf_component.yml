@@ -2,7 +2,6 @@ version: "1.0.0"
 
 dependencies:
   idf: "==6.1.1"
+  waveshare/waveshare_boards: "0.4.1"
+  espressif/esp_lvgl_port: "^2"
   lvgl/lvgl: "^9.0.0"
-  waveshare/esp32_s3_touch_amoled_1_8:
-    version: "^2.0.3"
-    public: true
