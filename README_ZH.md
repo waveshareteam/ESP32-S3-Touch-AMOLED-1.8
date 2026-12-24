@@ -1,154 +1,127 @@
 <div align="center">
   <h1>ESP32-S3-Touch-AMOLED-1.8</h1>
-  <p><strong>ESP32-S3 1.8 英寸 368 x 448 QSPI AMOLED 触摸开发板</strong></p>
+  <p><strong>ESP32-S3 1.8 英寸 368 × 448 QSPI AMOLED 触摸开发板</strong></p>
+  <p><a href="README.md">English</a> | <strong>简体中文</strong></p>
   <p>
-    <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/actions/workflows/examples.yml"><img alt="构建示例" src="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/actions/workflows/examples.yml/badge.svg"></a>
-    <a href="https://components.espressif.com/components/waveshare/esp32_s3_touch_amoled_1_8"><img alt="组件注册表" src="https://components.espressif.com/components/waveshare/esp32_s3_touch_amoled_1_8/badge.svg"></a>
+    <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/actions/workflows/build.yml"><img alt="构建" src="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/actions/workflows/build.yml/badge.svg"></a>
+    <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/waveshareteam/ESP32-S3-Touch-AMOLED-1.8"></a>
     <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/waveshareteam/ESP32-S3-Touch-AMOLED-1.8"></a>
   </p>
   <p>
-    <a href="README.md">English</a> ·
-    <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm">🌐 产品页面</a> ·
-    <a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8">📚 文档</a> ·
-    <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/releases">📦 固件发布</a> ·
-    <a href="examples/esp-idf/">🧩 ESP-IDF 示例</a> ·
-    <a href="examples/README_ZH.md#arduino">🔧 Arduino 示例</a>
+    <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm">🛒 产品</a> &middot;
+    <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/releases/latest">📦 固件</a> &middot;
+    <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
+    <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
+    <a href="https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.8/">📖 文档</a>
   </p>
-  <img src="./assets/ESP32-S3-Touch-AMOLED-1.8-hero.webp" alt="Waveshare ESP32-S3-Touch-AMOLED-1.8 开发板" width="800">
+  <p><img src="docs/images/ESP32-S3-Touch-AMOLED-1.8-hero.webp" alt="ESP32-S3-Touch-AMOLED-1.8 开发板" width="500"></p>
 </div>
 
 ---
 
-## ✨ 概览
+## ✨ 概述
 
-本仓库提供 Waveshare ESP32-S3-Touch-AMOLED-1.8 的第一方 ESP-IDF 工程、两套 Arduino 示例、源码构建固件包、工厂恢复镜像和开发文档。开发板集成 ESP32-S3、高分辨率 AMOLED 显示屏、电容触摸、电源管理、RTC、运动传感器、microSD 存储和音频接口，支持原版 SH8601/FT3168 与新版 CO5300/CST820 显示/触摸硬件。
+首次使用可先运行串口自检，再用触摸面板调节亮度。选择 Arduino 草图和出厂镜像时，请先确认屏幕版本。
 
-## 🖥️ 硬件概览
-
-| 功能 | 器件 / 接口 |
+| 项目 | 器件或接口 |
 | --- | --- |
-| MCU | ESP32-S3 |
-| 显示 | 1.8 英寸 368 x 448 QSPI AMOLED |
-| 原版显示 / 触摸 | SH8601 与 FT3168 电容触摸 |
-| V2 显示 / 触摸 | CO5300 与 CST820 电容触摸 |
-| 电源管理 | AXP2101 PMU |
-| 实时时钟 | PCF85063A RTC |
-| 运动传感器 | QMI8658 六轴 IMU |
-| 音频 | ES8311 编解码器、板载麦克风输入和扬声器功放 |
-| 存储 | 通过 SDMMC 的 microSD |
-| 板级支持 | 托管组件：`waveshare/esp32_s3_touch_amoled_1_8` |
+| 主控 | ESP32-S3 |
+| 存储 | 16 MB Flash，8 MB 八线 PSRAM |
+| AMOLED | 1.8 英寸，368 × 448，QSPI |
+| V1 显示与触摸 | SH8601 和 FT3168 |
+| V2 显示与触摸 | CO5300 和 CST820 |
+| 电源、运动与时钟 | AXP2101、QMI8658、PCF85063A |
+| 音频与存储卡 | ES8311、麦克风、扬声器功放、SDMMC 接口 microSD 卡 |
+| 板级支持 | ESP Board Manager 与 `waveshare/waveshare_boards` 0.4.1，V1 和 V2 共用板名 `esp32_s3_touch_amoled_1_8` |
 
-> [!NOTE]
-> V2 板装配 CST820 触摸控制器。部分捆绑 Arduino 源码为兼容驱动而保留 `Arduino_CST816x` 系列或 API 标识；这些标识并不表示 V2 使用 CST816 芯片。
+## 📦 快速开始
 
-> [!IMPORTANT]
-> 本仓库尚未包含板级原理图。CI 验证源码兼容性和固件打包，但不能替代对引脚、PSRAM、USB、显示、触摸、音频或传感器的硬件验证。
+1. 从[发布页](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/releases)或[构建记录](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/actions/workflows/build.yml)下载对应的 `*-combined.zip`。
+2. 解压并运行 `python -m pip install esptool`。
+3. 通过 USB 连接开发板，在解压目录打开终端。
+4. Windows 运行 `flash_combined.bat <PORT>`，Linux 运行 `./flash_combined.sh <PORT>`，将 `<PORT>` 替换为开发板串口。
 
-## 📦 固件工件
-
-每次成功的 CI 构建都会打包为可刷写的固件归档，并上传到 [Build Examples 工作流](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/actions/workflows/examples.yml)。发布版本可从 [GitHub Releases](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/releases) 获取；近期提交的逐示例构建请使用 CI 工件。
-
-```bash
-python3 releases/download_artifacts.py --run-id <run-id> --clean
-```
-
-解压后在 `releases/downloads/run-<run-id>/` 的对应目录中刷写：
-
-```bash
-./flash.sh /dev/ttyACM0
-```
-
-Windows：
-
-```bat
-flash.bat COMx
-```
-
-每个包包含 `manifest.json`、`flash_args.txt`、平台刷写脚本和 `bin/` 下所需二进制文件；需要时使用 `python -m pip install esptool`。默认固件源码及原版/V2 合并镜像位于 [`firmware/`](firmware/)，与 CI 示例工件分开维护；请参见[固件工件](docs/FIRMWARE_ZH.md)和[发布工具](releases/README_ZH.md)。
+恢复出厂演示时，在 [firmware](firmware/) 目录下载带 `FactoryOnly` 的镜像。**V1 选 20260915，V2 选 20261118**。
 
 ## 🧪 示例
 
 ### ESP-IDF
 
-| 示例 | 重点 |
-| --- | --- |
-| [00_board_check](examples/esp-idf/00_board_check/) | 串口板级、内存、BSP 与能力检查 |
-| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/) | 交互式显示、触摸、亮度和 SD 快速开始 |
-| [01_project_template](examples/esp-idf/01_project_template/) | 最小托管 BSP 工程模板 |
-| [02_hello_world](examples/esp-idf/02_hello_world/) | ESP-IDF 芯片信息和重启流程 |
-| [03_nvs_counter](examples/esp-idf/03_nvs_counter/) | 持久化 NVS 启动计数器 |
-| [04_freertos_tasks](examples/esp-idf/04_freertos_tasks/) | FreeRTOS 任务、队列与生产者/消费者流程 |
-| [05_gpio_io](examples/esp-idf/05_gpio_io/) | 可配置 GPIO 回环 |
-| [06_gpio_interrupt](examples/esp-idf/06_gpio_interrupt/) | GPIO 中断处理 |
-| [08_i2c_tools](examples/esp-idf/08_i2c_tools/) | 板载 I2C 总线扫描器 |
-| [09_sdmmc](examples/esp-idf/09_sdmmc/) | SDMMC 和 FAT 文件操作 |
-| [10_wifi_station](examples/esp-idf/10_wifi_station/) | Wi-Fi station 连接 |
-| [12_i2s_codec](examples/esp-idf/12_i2s_codec/) | ES8311 扬声器播放 |
-| [13_display_colorbar](examples/esp-idf/13_display_colorbar/) | AMOLED RGB565 色条渲染 |
-| [14_lvgl_demo_v9](examples/esp-idf/14_lvgl_demo_v9/) | LVGL 9 显示与触摸演示 |
-| [90_axp2101_pmu](examples/esp-idf/90_axp2101_pmu/) | 底层 AXP2101 诊断 |
-| [91_pcf85063_rtc](examples/esp-idf/91_pcf85063_rtc/) | PCF85063A RTC 诊断 |
-| [92_qmi8658_imu](examples/esp-idf/92_qmi8658_imu/) | QMI8658 加速度和陀螺仪读数 |
+在示例目录中执行选板命令 `idf.py bmgr -b esp32_s3_touch_amoled_1_8`。显示工程通过触摸地址自动区分 V1（`0x38`）与 V2（`0x15`），两版均使用单线 SDMMC。
 
-先运行 `00_board_check` 进行串口检查，再使用 `00_bsp_quickstart` 进行首次显示和触摸交互测试。
+| 示例 | 主要功能 |
+| --- | --- |
+| [00_board_check](examples/esp-idf/00_board_check/README_ZH.md) | 通过串口查看芯片、Flash、PSRAM 和板级功能。 |
+| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/README_ZH.md) | 在 LVGL 面板上调节亮度并检查存储卡。 |
+| [01_project_template](examples/esp-idf/01_project_template/README_ZH.md) | 以含托管板级支持的精简工程为起点。 |
+| [02_hello_world](examples/esp-idf/02_hello_world/README_ZH.md) | 读取芯片和内存信息并重启。 |
+| [03_nvs_counter](examples/esp-idf/03_nvs_counter/README_ZH.md) | 将启动次数保存到 NVS。 |
+| [04_freertos_tasks](examples/esp-idf/04_freertos_tasks/README_ZH.md) | 通过队列在两个 FreeRTOS 任务间传递带序号的消息。 |
+| [05_gpio_io](examples/esp-idf/05_gpio_io/README_ZH.md) | 翻转输出电平并从输入端回读。 |
+| [06_gpio_interrupt](examples/esp-idf/06_gpio_interrupt/README_ZH.md) | 通过队列处理 GPIO 双边沿中断并消抖。 |
+| [08_i2c_tools](examples/esp-idf/08_i2c_tools/README_ZH.md) | 扫描板载 I²C 总线上的应答地址。 |
+| [09_sdmmc](examples/esp-idf/09_sdmmc/README_ZH.md) | 通过 SDMMC 挂载 microSD 卡并测试 FAT 文件操作。 |
+| [10_wifi_station](examples/esp-idf/10_wifi_station/README_ZH.md) | 以 Station 模式加入无线网络。 |
+| [12_i2s_codec](examples/esp-idf/12_i2s_codec/README_ZH.md) | 通过 I²S 向 ES8311 发送正弦波。 |
+| [13_display_colorbar](examples/esp-idf/13_display_colorbar/README_ZH.md) | 通过 QSPI 绘制八条 RGB565 色条。 |
+| [14_lvgl_demo_v9](examples/esp-idf/14_lvgl_demo_v9/README_ZH.md) | 在触摸屏上运行 LVGL 9 控件演示。 |
+| [90_axp2101_pmu](examples/esp-idf/90_axp2101_pmu/README_ZH.md) | 查看 AXP2101 电源轨和电池状态。 |
+| [91_pcf85063_rtc](examples/esp-idf/91_pcf85063_rtc/README_ZH.md) | 每秒读取一次 PCF85063A 实时时钟。 |
+| [92_qmi8658_imu](examples/esp-idf/92_qmi8658_imu/README_ZH.md) | 读取 QMI8658 的加速度、角速度和温度。 |
 
 ### Arduino
 
-Arduino 示例分为两套第一方集合，并携带各自匹配的捆绑库：
-
-| 集合 | 显示 / 触摸 | 第一方草图 |
-| --- | --- | ---: |
-| [原版](examples/arduino/examples/) | SH8601 / FT3168 | 16 |
-| [V2](examples/arduino-v2/examples/) | CO5300 / CST820 | 10 |
-
-两套均覆盖显示初始化、绘图、RTC、LVGL、IMU、SD 和 ES8311 音频；原版还提供 Wi-Fi 分析、时钟、AXP2101 遥测、动画和 SquareLine 风格 LVGL 工程。捆绑库位于 [`examples/arduino/libraries`](examples/arduino/libraries/) 与 [`examples/arduino-v2/libraries`](examples/arduino-v2/libraries/)；其上游示例有意不纳入产品 CI 矩阵。请参见[示例](examples/README_ZH.md)和[示例指南](docs/EXAMPLES_GUIDE_ZH.md)。
-
-## 🛠️ 支持的工具链
-
-| 范围 | 版本 | 固件构建数 |
-| --- | --- | ---: |
-| ESP-IDF | `v5.5.5` | 17 |
-| ESP-IDF | `v6.0.2` | 17 |
-| Arduino-ESP32 原版 | `3.3.11` | 16 |
-| Arduino-ESP32 V2 | `3.3.11` | 10 |
-
-这些版本已于 2026-08-10 从官方稳定版发布重新核实。`Build Examples` 工作流运行两个发现作业和最多 60 个固件构建作业。拉取请求和分支推送构建受影响的第一方示例；工作流、发现和发布打包变更会重建两个框架表面。标签推送和手动 `all` 运行执行完整矩阵。每次成功构建上传源码构建固件工件；详见[持续集成](docs/CI_ZH.md)。
-
-## 🗂️ 仓库布局
-
-| 路径 | 用途 |
+| 示例 | 主要功能 |
 | --- | --- |
-| [`examples/esp-idf/`](examples/esp-idf/) | 第一方 ESP-IDF 工程 |
-| [`examples/arduino/`](examples/arduino/) | 原版 Arduino 草图和捆绑库 |
-| [`examples/arduino-v2/`](examples/arduino-v2/) | V2 Arduino 草图和捆绑库 |
-| [`firmware/`](firmware/) | 默认固件源码及原版/V2 合并镜像 |
-| [`releases/`](releases/) | 固件打包和工件下载工具 |
-| [`config/`](config/) | 共享 ESP-IDF 配置说明和覆盖层 |
-| [`docs/`](docs/) | 设置、示例、CI、结构和固件文档 |
+| [V1_01_HelloWorld](examples/arduino/examples/V1_01_HelloWorld/README_ZH.md) | 用 Arduino_GFX 绘制文字。 |
+| [V1_02_Drawing_board](examples/arduino/examples/V1_02_Drawing_board/README_ZH.md) | 用电容触摸屏手绘。 |
+| [V1_03_GFX_AsciiTable](examples/arduino/examples/V1_03_GFX_AsciiTable/README_ZH.md) | 显示字符字形表。 |
+| [V1_04_GFX_FT3168_Image](examples/arduino/examples/V1_04_GFX_FT3168_Image/README_ZH.md) | 触摸后显示内置位图。 |
+| [V1_05_GFX_PCF85063_simpleTime](examples/arduino/examples/V1_05_GFX_PCF85063_simpleTime/README_ZH.md) | 用 Arduino_GFX 显示 PCF85063 时间。 |
+| [V1_06_GFX_ESPWiFiAnalyzer](examples/arduino/examples/V1_06_GFX_ESPWiFiAnalyzer/README_ZH.md) | 扫描附近的 Wi-Fi 接入点并绘制信号强度。 |
+| [V1_07_GFX_Clock](examples/arduino/examples/V1_07_GFX_Clock/README_ZH.md) | 用 Arduino_GFX 绘制模拟时钟。 |
+| [V1_08_LVGL_Animation](examples/arduino/examples/V1_08_LVGL_Animation/README_ZH.md) | 用滑块操作带动画的 LVGL 界面。 |
+| [V1_09_LVGL_change_background](examples/arduino/examples/V1_09_LVGL_change_background/README_ZH.md) | 切换两种 LVGL 背景。 |
+| [V1_10_LVGL_PCF85063_simpleTime](examples/arduino/examples/V1_10_LVGL_PCF85063_simpleTime/README_ZH.md) | 在 LVGL 标签中显示 PCF85063 日期和时间。 |
+| [V1_11_LVGL_QMI8658_ui](examples/arduino/examples/V1_11_LVGL_QMI8658_ui/README_ZH.md) | 用 LVGL 绘制 QMI8658 加速度曲线。 |
+| [V1_12_LVGL_AXP2101_ADC_Data](examples/arduino/examples/V1_12_LVGL_AXP2101_ADC_Data/README_ZH.md) | 读取 AXP2101 电源数据并切换 ADC 测量状态。 |
+| [V1_13_LVGL_Widgets](examples/arduino/examples/V1_13_LVGL_Widgets/README_ZH.md) | 运行 LVGL 音乐播放器界面。 |
+| [V1_14_LVGL_SD_Test](examples/arduino/examples/V1_14_LVGL_SD_Test/README_ZH.md) | 在 LVGL 中查看 microSD 卡。 |
+| [V1_15_ES8311](examples/arduino/examples/V1_15_ES8311/README_ZH.md) | 播放 PCM 样本并将麦克风输入回送至 ES8311 输出。 |
+| [V1_16_LVGL_Sqprj](examples/arduino/examples/V1_16_LVGL_Sqprj/README_ZH.md) | 在 SquareLine 界面中组合网络时间、姿态和亮度控制。 |
+| [V2_01_HelloWorld](examples/arduino/examples/V2_01_HelloWorld/README_ZH.md) | 用 Arduino_GFX 绘制文字。 |
+| [V2_02_Drawing_board](examples/arduino/examples/V2_02_Drawing_board/README_ZH.md) | 用电容触摸屏手绘。 |
+| [V2_03_GFX_AsciiTable](examples/arduino/examples/V2_03_GFX_AsciiTable/README_ZH.md) | 显示字符字形表。 |
+| [V2_04_GFX_FT3168_Image](examples/arduino/examples/V2_04_GFX_FT3168_Image/README_ZH.md) | 触摸后显示内置位图。 |
+| [V2_05_GFX_PCF85063_simpleTime](examples/arduino/examples/V2_05_GFX_PCF85063_simpleTime/README_ZH.md) | 用 Arduino_GFX 显示 PCF85063 时间。 |
+| [V2_09_LVGL_change_background](examples/arduino/examples/V2_09_LVGL_change_background/README_ZH.md) | 切换两种 LVGL 背景。 |
+| [V2_11_LVGL_QMI8658_ui](examples/arduino/examples/V2_11_LVGL_QMI8658_ui/README_ZH.md) | 用 LVGL 绘制 QMI8658 加速度曲线。 |
+| [V2_13_LVGL_Widgets](examples/arduino/examples/V2_13_LVGL_Widgets/README_ZH.md) | 运行 LVGL 音乐播放器界面。 |
+| [V2_14_LVGL_SD_Test](examples/arduino/examples/V2_14_LVGL_SD_Test/README_ZH.md) | 在 LVGL 中查看 microSD 卡。 |
+| [V2_15_ES8311](examples/arduino/examples/V2_15_ES8311/README_ZH.md) | 播放 PCM 样本并将麦克风输入回送至 ES8311 输出。 |
 
-## 📚 文档
+两个版本共用[随附库](examples/arduino/libraries/)。V2 草图中的 CST816 系列接口用于驱动 CST820。
 
-- [产品页面](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm)
-- [官方产品文档](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8)
-- [入门](docs/GETTING_STARTED_ZH.md)
-- [示例指南](docs/EXAMPLES_GUIDE_ZH.md)
-- [仓库结构](docs/PROJECT_STRUCTURE_ZH.md)
-- [持续集成](docs/CI_ZH.md)
-- [固件工件](docs/FIRMWARE_ZH.md)
-- [发布工具](releases/README_ZH.md)
-- [English README](README.md)
+## 🛠️ 开发环境
 
-## 🤝 支持和贡献
+| 开发框架 | 版本 | 示例数 |
+| --- | --- | ---: |
+| ESP-IDF | `v6.1.1` | 17 |
+| Arduino-ESP32 | `3.3.11` | 26 |
 
-欢迎提交贡献和可复现的问题报告。请包含板卡修订、示例路径、框架版本、复现步骤、期望行为、实际行为，以及相关串口或构建日志。
+[V1](examples/factory/original/README_ZH.md) 和 [V2](examples/factory/README_ZH.md) 出厂工程均使用 ESP-IDF v6.1.1。
 
-- [贡献指南](CONTRIBUTING_ZH.md)
-- [支持](SUPPORT_ZH.md)
-- [安全策略](SECURITY_ZH.md)
-- [行为准则](CODE_OF_CONDUCT_ZH.md)
-- [第三方声明](THIRD_PARTY_ZH.md)
-- [提交问题](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/issues/new/choose)
+## 📚 资料
+
+- [产品页](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm)
+- [Wiki](https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.8/)
+- [开发板细节图](docs/images/ESP32-S3-Touch-AMOLED-1.8-details-1.jpg)
+- [ESP Board Manager 板包](https://components.espressif.com/components/waveshare/waveshare_boards/versions/0.4.1)
+
+## 🤝 支持
+
+联系[微雪技术支持](https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.8/Technical-Support/)时，请注明开发板版本和示例名称。
 
 ## 📄 许可证
 
-除非子目录另有说明，本仓库采用 Apache License 2.0。第三方库保留各自的许可证和声明；请参见 [LICENSE](LICENSE) 和[第三方声明](THIRD_PARTY_ZH.md)。
+本仓库采用 [Apache License 2.0](LICENSE)，另请参阅[第三方声明](docs/THIRD_PARTY_ZH.md)。

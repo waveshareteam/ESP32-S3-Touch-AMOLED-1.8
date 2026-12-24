@@ -1,3 +1,4 @@
+#include "amoled_io.h"
 #include <string.h>
 
 #include "esp_event.h"
@@ -100,6 +101,7 @@ static void wifi_init_sta(void)
 
 void app_main(void)
 {
+    amoled_print_board();
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         ESP_ERROR_CHECK(nvs_flash_erase());

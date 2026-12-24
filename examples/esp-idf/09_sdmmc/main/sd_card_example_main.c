@@ -3,14 +3,14 @@
 #include <sys/stat.h>
 #include <sys/unistd.h>
 
-#include "bsp/esp-bsp.h"
+#include "amoled_io.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "sdmmc_cmd.h"
 
-static const char *TAG = "sdmmc_bsp";
+static const char *TAG = "sdmmc";
 
 static esp_err_t write_file(const char *path, const char *data)
 {
@@ -44,21 +44,22 @@ static esp_err_t read_file(const char *path)
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Mounting SD card through BSP");
-    esp_err_t ret = bsp_sdcard_mount();
+    ESP_LOGI(TAG, "Mounting SD card through Board Manager");
+    sdmmc_card_t *card = NULL;
+    esp_err_t ret = amoled_mount_sd(&card);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to mount SD card: %s", esp_err_to_name(ret));
         ESP_LOGI(TAG, "Insert a FAT-formatted microSD card and reset the board.");
         return;
     }
 
-    if (bsp_sdcard != NULL) {
-        sdmmc_card_print_info(stdout, bsp_sdcard);
+    if (card != NULL) {
+        sdmmc_card_print_info(stdout, card);
     }
 
-    const char *hello_path = BSP_SD_MOUNT_POINT "/hello.txt";
-    const char *renamed_path = BSP_SD_MOUNT_POINT "/foo.txt";
-    const char *nihao_path = BSP_SD_MOUNT_POINT "/nihao.txt";
+    const char *hello_path = "/sdcard/hello.txt";
+    const char *renamed_path = "/sdcard/foo.txt";
+    const char *nihao_path = "/sdcard/nihao.txt";
 
     ESP_ERROR_CHECK(write_file(hello_path, "Hello ESP32-S3-Touch-AMOLED-1.8!\n"));
 
@@ -73,7 +74,7 @@ void app_main(void)
     ESP_ERROR_CHECK(write_file(nihao_path, "Nihao ESP32-S3-Touch-AMOLED-1.8!\n"));
     ESP_ERROR_CHECK(read_file(nihao_path));
 
-    ESP_ERROR_CHECK(bsp_sdcard_unmount());
+    ESP_ERROR_CHECK(amoled_unmount_sd());
     ESP_LOGI(TAG, "Card unmounted");
 
     while (true) {

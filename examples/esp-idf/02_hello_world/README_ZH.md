@@ -1,30 +1,28 @@
 # 02_hello_world
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-适用于 ESP32-S3-Touch-AMOLED-1.8 的经典 ESP-IDF hello-world 示例。
+## 功能
 
-它会输出芯片信息，等待十秒后重启。
+读取芯片和内存信息并重启。
 
-## 硬件
+## 硬件需求
 
-- ESP32-S3-Touch-AMOLED-1.8 开发板
-- USB 数据线
+- ESP32-S3-Touch-AMOLED-1.8
 
-## 构建和烧录
+## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-将 `PORT` 替换为开发板的串口。
+## 预期现象
 
-## 预期结果
+串口显示芯片特性和从 10 开始的倒计时。
 
-串口监视器会输出 ESP-IDF 目标芯片、CPU 核心数、无线功能、芯片修订版本、闪存大小和最小可用堆大小。随后开发板会倒计时并重启。
+## 常见问题
 
-## 注意事项
-
-在添加特定开发板 BSP 代码之前，使用此示例确认干净的 ESP-IDF 工具链和串口监视器流程。
+倒计时结束后程序会主动重启。

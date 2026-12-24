@@ -1,30 +1,28 @@
 # 04_freertos_tasks
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-改编自 ESP32-P4 平台示例的 FreeRTOS 任务和队列演示。
+## 功能
 
-生产者任务向队列发送运行时间消息，消费者任务将其输出。
+通过队列在两个 FreeRTOS 任务间传递带序号的消息。
 
-## 硬件
+## 硬件需求
 
-- ESP32-S3-Touch-AMOLED-1.8 开发板
-- USB 数据线
+- ESP32-S3-Touch-AMOLED-1.8
 
-## 构建和烧录
+## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-将 `PORT` 替换为开发板的串口。
+## 预期现象
 
-## 预期结果
+生产者和消费者输出对应序号，消费者还会打印时间。
 
-串口监视器显示消息通过 FreeRTOS 队列从生产者任务传递到消费者任务。
+## 常见问题
 
-## 注意事项
-
-将此示例用作一个小型模式，把周期性采样、UI 更新和日志记录工作分离到不同任务中。
+暂无。

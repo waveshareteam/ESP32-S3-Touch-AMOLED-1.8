@@ -1,3 +1,4 @@
+#include "amoled_io.h"
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -57,6 +58,7 @@ static void gpio_event_task(void *arg)
 
 void app_main(void)
 {
+    amoled_print_board();
     const gpio_num_t input_gpio = CONFIG_EXAMPLE_GPIO_INPUT;
 
     printf("\nGPIO Interrupt Demo\n");

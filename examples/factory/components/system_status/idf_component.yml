@@ -1,0 +1,3 @@
+version: 0.1.0
+dependencies:
+  idf: "==6.1.1"

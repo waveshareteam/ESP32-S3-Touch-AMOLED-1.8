@@ -1,3 +1,4 @@
+#include "amoled_io.h"
 #include <inttypes.h>
 #include <stdio.h>
 
@@ -10,6 +11,7 @@
 
 void app_main(void)
 {
+    amoled_print_board();
     printf("Hello world from ESP32-S3-Touch-AMOLED-1.8!\n");
 
     esp_chip_info_t chip_info;

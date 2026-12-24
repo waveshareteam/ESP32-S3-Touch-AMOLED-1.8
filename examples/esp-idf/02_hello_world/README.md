@@ -1,30 +1,28 @@
 # 02_hello_world
 
-[简体中文](README_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-Classic ESP-IDF hello-world example adapted for ESP32-S3-Touch-AMOLED-1.8.
+## What It Does
 
-It prints chip information, waits ten seconds, and restarts.
+Read chip and memory information, then restart.
 
-## Hardware
+## Hardware Required
 
-- ESP32-S3-Touch-AMOLED-1.8 board
-- USB data cable
+- ESP32-S3-Touch-AMOLED-1.8
 
-## Build and Flash
+## How to Run
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
-
-Replace `PORT` with the serial port for the board.
 
 ## Expected Result
 
-The serial monitor prints the ESP-IDF target, CPU core count, wireless features, silicon revision, flash size, and minimum free heap size. The board then counts down and restarts.
+Serial output shows the chip features and a countdown from 10.
 
-## Notes
+## Troubleshooting
 
-Use this example to confirm a clean ESP-IDF toolchain and serial monitor flow before adding board-specific BSP code.
+The restart at zero is intentional.

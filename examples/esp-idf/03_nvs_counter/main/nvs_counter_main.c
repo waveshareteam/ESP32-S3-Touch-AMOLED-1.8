@@ -1,3 +1,4 @@
+#include "amoled_io.h"
 #include <inttypes.h>
 #include <stdio.h>
 
@@ -24,6 +25,7 @@ static void init_nvs(void)
 
 void app_main(void)
 {
+    amoled_print_board();
     nvs_handle_t nvs_handle;
     uint32_t boot_count = 0;
 

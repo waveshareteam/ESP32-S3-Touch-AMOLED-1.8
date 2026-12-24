@@ -1,30 +1,29 @@
 # 90_axp2101_pmu
 
-[简体中文](README_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-AXP2101 PMU diagnostic for the Waveshare ESP32-S3-Touch-AMOLED-1.8 board.
+## What It Does
 
-This is a legacy local-component example. It is kept in the `90_` range because normal application projects should start from the managed online BSP examples instead of copying low-level PMU driver code.
+Inspect the AXP2101 power rails and battery status.
 
-## What It Checks
+## Hardware Required
 
-- Detects the board display/touch variant through the local `board_variant` helper.
-- Opens the onboard I2C bus used by the PMU.
-- Initializes AXP2101 through the bundled XPowersLib port.
-- Logs PMU regulator state and handles PMU interrupt polling.
+- ESP32-S3-Touch-AMOLED-1.8
+- Optional battery for battery readings
 
-## Build and Flash
+## How to Run
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-Replace `PORT` with the board serial port.
+## Expected Result
 
-## Notes
+The log lists enabled rails and their voltages.
 
-- This diagnostic carries local component copies for PMU bring-up. It is not the recommended template for new projects.
-- For new applications, use `01_project_template` and the managed `waveshare/esp32_s3_touch_amoled_1_8` BSP dependency.
-- Do not change PMU output settings unless the connected load voltage requirements are known.
+## Troubleshooting
+
+The project disables the PMU interrupt pin by default. The example applies charger settings only after detecting V1.

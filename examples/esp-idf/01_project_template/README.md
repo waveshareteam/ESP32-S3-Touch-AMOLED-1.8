@@ -1,32 +1,28 @@
 # 01_project_template
 
-[简体中文](README_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-Minimal ESP-IDF project skeleton adapted from the ESP32-P4 platform example.
+## What It Does
 
-Unlike an empty project, this template already declares the online `waveshare/esp32_s3_touch_amoled_1_8` dependency and exposes the BSP board definitions, so it is a practical starting point for new board projects.
+Start a small project with managed board support.
 
-## Hardware
+## Hardware Required
 
-- ESP32-S3-Touch-AMOLED-1.8 board
-- USB data cable
+- ESP32-S3-Touch-AMOLED-1.8
 
-## Build and Flash
+## How to Run
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
-
-Replace `PORT` with the serial port for the board.
 
 ## Expected Result
 
-The serial monitor prints the board name, I2C pins, display resolution, and a periodic `template running` message. Copy this project when starting a new ESP-IDF application that should use the managed BSP component.
+Serial output shows the I²C pins, resolution and repeated `template running` messages.
 
-## Notes
+## Troubleshooting
 
-- Initialize only the board services your application needs, such as display, touch, SD card, audio, RTC, or IMU.
-- Keep managed dependencies in `main/idf_component.yml`.
-- Do not copy generated `managed_components/`, `dependencies.lock`, or local `sdkconfig` files into a reusable template.
+The template leaves the display off.

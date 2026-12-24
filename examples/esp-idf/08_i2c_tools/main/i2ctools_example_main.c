@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "bsp/esp-bsp.h"
+#include "amoled_io.h"
 #include "driver/i2c_master.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -34,14 +34,17 @@ static void scan_i2c_bus(i2c_master_bus_handle_t bus)
 
 void app_main(void)
 {
+    i2c_master_bus_config_t board;
+    ESP_ERROR_CHECK(amoled_i2c_config(&board));
     printf("\nI2C Tools Demo\n");
-    printf("Default board I2C pins: SDA=%d SCL=%d\n", BSP_I2C_SDA, BSP_I2C_SCL);
+    printf("Default board I2C pins: SDA=%d SCL=%d\n", board.sda_io_num, board.scl_io_num);
     printf("Configured scan pins: SDA=%d SCL=%d, frequency=%d Hz\n",
            CONFIG_EXAMPLE_I2C_MASTER_SDA, CONFIG_EXAMPLE_I2C_MASTER_SCL, CONFIG_EXAMPLE_I2C_MASTER_FREQ_HZ);
 
-    if (CONFIG_EXAMPLE_I2C_MASTER_SDA == BSP_I2C_SDA && CONFIG_EXAMPLE_I2C_MASTER_SCL == BSP_I2C_SCL) {
-        ESP_ERROR_CHECK(bsp_i2c_init());
-        scan_i2c_bus(bsp_i2c_get_handle());
+    if (CONFIG_EXAMPLE_I2C_MASTER_SDA == board.sda_io_num && CONFIG_EXAMPLE_I2C_MASTER_SCL == board.scl_io_num) {
+        i2c_master_bus_handle_t bus;
+        ESP_ERROR_CHECK(amoled_i2c_start(&bus));
+        scan_i2c_bus(bus);
     } else {
         i2c_master_bus_handle_t bus = NULL;
         i2c_master_bus_config_t bus_config = {

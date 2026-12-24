@@ -1,30 +1,28 @@
 # 03_nvs_counter
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-改编自 ESP32-P4 平台示例的 NVS 持久化启动计数器。
+## 功能
 
-反复复位开发板，并在串口监视器中观察计数器递增。
+将启动次数保存到 NVS。
 
-## 硬件
+## 硬件需求
 
-- ESP32-S3-Touch-AMOLED-1.8 开发板
-- USB 数据线
+- ESP32-S3-Touch-AMOLED-1.8
 
-## 构建和烧录
+## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-将 `PORT` 替换为开发板的串口。
+## 预期现象
 
-## 预期结果
+按复位键后，串口显示的启动次数会增加。
 
-串口监视器会输出 `Saved boot count: N`。按下复位后，该数字应在每次启动后递增。
+## 常见问题
 
-## 注意事项
-
-此示例直接使用 ESP-IDF NVS API。在存储应用设置（例如 Wi-Fi 凭据、校准值或用户偏好）之前，它很有帮助。
+擦除 NVS 会清空计数。

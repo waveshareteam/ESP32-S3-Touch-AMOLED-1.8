@@ -1,3 +1,4 @@
+#include "amoled_io.h"
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -16,6 +17,7 @@ static bool gpio_is_configured(int gpio)
 
 void app_main(void)
 {
+    amoled_print_board();
     const gpio_num_t output_gpio = CONFIG_EXAMPLE_GPIO_OUTPUT;
     const gpio_num_t input_gpio = CONFIG_EXAMPLE_GPIO_INPUT;
 

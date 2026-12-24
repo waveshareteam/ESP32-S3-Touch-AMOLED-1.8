@@ -1,5 +1,5 @@
-#include "bsp/esp-bsp.h"
-#include "esp_idf_version.h"
+#include "amoled_io.h"
+#include "amoled_lvgl.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -10,25 +10,19 @@ static const char *TAG = "lvgl_demo_v9";
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Starting LVGL v9 demo through managed BSP");
+    ESP_LOGI(TAG, "Starting LVGL v9 demo through ESP Board Manager");
 
-#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
-    esp_log_level_t i2c_log_level = esp_log_level_get("i2c.master");
-    esp_log_level_set("i2c.master", ESP_LOG_NONE);
-#endif
-    lv_display_t *display = bsp_display_start();
-#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
-    esp_log_level_set("i2c.master", i2c_log_level);
-#endif
+    const lvgl_port_cfg_t port = ESP_LVGL_PORT_INIT_CONFIG();
+    lv_display_t *display = amoled_lvgl_start(&port, 100, true);
     if (display == NULL) {
         ESP_LOGE(TAG, "display start failed");
         return;
     }
-    ESP_ERROR_CHECK(bsp_display_brightness_set(85));
+    ESP_ERROR_CHECK(amoled_brightness(85));
 
-    if (bsp_display_lock(0)) {
+    if (lvgl_port_lock(0)) {
         lv_demo_widgets();
-        bsp_display_unlock();
+        lvgl_port_unlock();
     } else {
         ESP_LOGE(TAG, "failed to lock LVGL");
     }

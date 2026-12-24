@@ -1,0 +1,7 @@
+dependencies:
+  idf:
+    version: "==6.1.1"
+  espressif/cjson: "1.7.19~2"
+  waveshare/waveshare_boards: "0.4.1"
+  espressif/esp_lvgl_port: "^2"
+  lvgl/lvgl: "9.4.*"

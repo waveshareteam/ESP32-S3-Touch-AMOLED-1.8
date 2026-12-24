@@ -1,43 +1,32 @@
 # 05_gpio_io
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-改编自 ESP32-P4 平台示例的 GPIO 输入/输出回环演示。
+## 功能
 
-默认配置不会驱动任何引脚。使用 `idf.py menuconfig` 选择两个已引出且未使用的 GPIO，然后用跳线将输出连接到输入。
+翻转输出电平并从输入端回读。
 
-## 硬件
+## 硬件需求
 
-- ESP32-S3-Touch-AMOLED-1.8 开发板
-- USB 数据线
-- 一根用于回环测试的跳线
+- ESP32-S3-Touch-AMOLED-1.8
+- 连接两个空闲 GPIO 的跳线
 
-## 配置
+## 怎么运行
 
-运行 `idf.py menuconfig` 并设置：
-
-- 输出 GPIO
-- 输入 GPIO
-- 如有需要，设置轮询间隔
-
-选择已引出且未被闪存、PSRAM、显示、触摸、SD 卡、音频、USB、PMU、RTC 或 IMU 功能保留的 GPIO。
-
-## 构建和烧录
+在 **Example GPIO configuration** 中设置输入和输出引脚。
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
 idf.py menuconfig
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-将 `PORT` 替换为开发板的串口。
+## 预期现象
 
-## 预期结果
+接好跳线后，串口显示的输入值随输出变化。
 
-连接输出和输入引脚后，串口监视器会在输出切换时报告匹配的 GPIO 电平。
+## 常见问题
 
-## 安全注意事项
-
-- 请勿将两个输出端连接在一起。
-- 除非了解开发板原理图和电压要求，否则不要驱动连接到板载外设的引脚。
+默认两项均为 `-1`，程序不会驱动引脚。

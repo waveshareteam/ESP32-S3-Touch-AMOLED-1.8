@@ -1,44 +1,28 @@
 # 91_pcf85063_rtc
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-适用于 Waveshare ESP32-S3-Touch-AMOLED-1.8 开发板的 PCF85063A RTC 诊断示例。
+## 功能
 
-此示例使用托管的 `waveshare/pcf85063a` 组件，而不是签入的 RTC 驱动程序副本。它用于在确认开发板 I2C 总线后进行低层 RTC bring-up。
+每秒读取一次 PCF85063A 实时时钟。
 
-## 检查内容
+## 硬件需求
 
-- 通过本地 `board_variant` 辅助程序检测开发板显示屏/触摸版本。
-- 打开 SDA 15 和 SCL 14 上的板载 I2C 总线。
-- 探测地址为 `0x51` 的 PCF85063A。
-- 通过托管的 Waveshare 组件初始化 RTC。
-- 每秒读取并记录一次 RTC 日期/时间。
-- 仅当当前 RTC 内容看似无效时，写入示例时间 `2026-01-01 00:00:00`。
+- ESP32-S3-Touch-AMOLED-1.8
 
-## 托管组件
-
-依赖项在 [main/idf_component.yml](main/idf_component.yml) 中声明：
-
-```yaml
-dependencies:
-  idf: ">=5.5,<6.1"
-  waveshare/pcf85063a:
-    version: "^2.0.0"
-    public: true
-```
-
-## 构建和烧录
+## 怎么运行
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
 
-将 `PORT` 替换为开发板的串口。
+## 预期现象
 
-## 注意事项
+串口输出不断更新的日期和时间。
 
-- 如果未检测到 RTC，请先使用 `08_i2c_tools`。
-- 当需要只读 RTC 检查时，将 [main/pcf85063_rtc.c](main/pcf85063_rtc.c) 中的 `RTC_SET_SAMPLE_TIME_WHEN_UNSET` 设为 `0`。
-- 对于新的应用程序结构，请从 `01_project_template` 开始，并且只添加所需的传感器组件。
+## 常见问题
+
+时钟数据无效时，程序会写入 2026 年 1 月 1 日的示例时间。

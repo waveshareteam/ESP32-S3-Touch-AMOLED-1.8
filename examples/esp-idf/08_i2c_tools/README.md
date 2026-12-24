@@ -1,36 +1,28 @@
 # 08_i2c_tools
 
-[简体中文](README_ZH.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-I2C scan tool adapted from the ESP32-P4 platform example.
+## What It Does
 
-By default it scans the board I2C bus used by PMU, touch, RTC/audio control, and other onboard devices. Use `idf.py menuconfig` to choose an external I2C bus if needed.
+Scan the onboard I²C bus for responding addresses.
 
-## Hardware
+## Hardware Required
 
-- ESP32-S3-Touch-AMOLED-1.8 board
-- USB data cable
-- Optional external I2C devices
+- ESP32-S3-Touch-AMOLED-1.8
 
-## Configuration
-
-The default settings scan the onboard I2C bus. For external devices, run `idf.py menuconfig` and choose the SDA, SCL, pull-up, and scan range settings for the external bus.
-
-## Build and Flash
+## How to Run
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_amoled_1_8
 idf.py set-target esp32s3
-idf.py menuconfig
-idf.py build
-idf.py -p PORT flash monitor
+idf.py build flash monitor
 ```
-
-Replace `PORT` with the serial port for the board.
 
 ## Expected Result
 
-The serial monitor prints detected I2C addresses. Use this before debugging PMU, RTC, touch, IMU, or codec-control failures.
+The serial monitor shows a hexadecimal address grid.
 
-## Notes
+## Troubleshooting
 
-I2C address presence does not prove the full device driver is configured correctly, but it confirms that the bus and pull-ups are basically working.
+Reset to repeat the scan. The default pins use the shared board bus.

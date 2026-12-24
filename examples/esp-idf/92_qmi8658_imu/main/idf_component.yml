@@ -1,7 +1,8 @@
 version: "1.0.0"
 
 dependencies:
-  idf: ">=5.5,<6.1"
+  idf: "==6.1.1"
   waveshare/qmi8658:
     version: "^2.0.0"
     public: true
+  waveshare/waveshare_boards: "0.4.1"
